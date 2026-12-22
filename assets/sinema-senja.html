@@ -570,7 +570,7 @@ setTimeout(function(){cov.classList.add('gone');document.body.classList.remove('
 setTimeout(function(){$$('#hero .fu').forEach(function(el){el.classList.add('on')})},760);
 setTimeout(function(){cov.style.display='none'},1750)};
 /* Musik latar: satu file MP3 bersama untuk semua demo — mulai saat undangan dibuka */
-var bgm=new Audio('musik-latar.mp3');bgm.loop=true;bgm.preload='auto';var musOn=false,musWant=false,musRetryArmed=false;
+var _mini=location.search.indexOf('mini=1')>-1;var bgm=new Audio(_mini?'':'musik-latar.mp3');bgm.loop=true;bgm.preload=_mini?'none':'auto';var musOn=false,musWant=false,musRetryArmed=false;
 try{bgm.load()}catch(e){}
 function musBtn(){$('#mus').classList.toggle('off',!musOn)}
 function startMusic(){musWant=true;var p=null;try{p=bgm.play()}catch(e){}
