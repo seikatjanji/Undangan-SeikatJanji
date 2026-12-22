@@ -863,7 +863,7 @@
     </nav>
 
     <button id="musicBtn" type="button" aria-label="Putar atau hentikan musik latar" aria-pressed="false"><span class="disc" aria-hidden="true"></span></button>
-    <audio id="bgm" src="https://seikatjanji.my.id/generator/assets/musik-latar.mp3" loop preload="auto"></audio>
+    <audio id="bgm" src="https://seikatjanji.my.id/generator/assets/musik-latar.mp3" loop preload="none"></audio><script>if(location.search.indexOf('mini=1')===-1){var _b=document.getElementById('bgm');_b.preload='auto';_b.load();}</script>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
