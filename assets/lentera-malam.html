@@ -502,7 +502,7 @@ footer.space{height:6.5rem;background:rgba(0,0,0,.8);position:relative;z-index:1
 <div id="lightbox" role="dialog" aria-label="Foto ukuran penuh"><img id="lbImg" alt="Foto galeri ukuran penuh" /><button type="button" id="lbClose" aria-label="Tutup foto">✕</button></div>
 
 <button id="musicBtn" type="button" aria-label="Putar atau hentikan musik"><span class="disc"></span></button>
-<audio id="bgm" src="https://seikatjanji.my.id/generator/assets/musik-latar.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="https://seikatjanji.my.id/generator/assets/musik-latar.mp3" loop preload="none"></audio><script>if(location.search.indexOf('mini=1')===-1){var _b=document.getElementById('bgm');_b.preload='auto';_b.load();}</script>
 
 <nav id="bottomnav" aria-label="Navigasi undangan">
   <a href="#beranda" data-nav="beranda" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Beranda</a>
