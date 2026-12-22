@@ -956,7 +956,7 @@
     <button id="musicBtn" type="button" aria-label="Putar atau hentikan musik latar" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
     </button>
-    <audio id="bgm" src="https://seikatjanji.my.id/generator/assets/musik-latar.mp3" loop preload="auto"></audio>
+    <audio id="bgm" src="https://seikatjanji.my.id/generator/assets/musik-latar.mp3" loop preload="none"></audio><script>if(location.search.indexOf('mini=1')===-1){var _b=document.getElementById('bgm');_b.preload='auto';_b.load();}</script>
 
     <div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto galeri ukuran penuh">
       <button type="button" id="lbClose" aria-label="Tutup foto">&#10005;</button>
