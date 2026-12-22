@@ -308,7 +308,7 @@ try{var g=new URLSearchParams(location.search).get('to');if(g){var gb=document.q
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
 document.querySelectorAll('.rv,.rl,.rr,.zi').forEach(function(el){io.observe(el)});
 // musik latar: satu file MP3 bersama untuk semua tema — mulai saat undangan dibuka
-var bgm=new Audio('musik-latar.mp3');bgm.loop=true;bgm.preload='auto';var musOn=false,musWant=false,musRetryArmed=false;
+var _mini=location.search.indexOf('mini=1')>-1;var bgm=new Audio(_mini?'':'musik-latar.mp3');bgm.loop=true;bgm.preload=_mini?'none':'auto';var musOn=false,musWant=false,musRetryArmed=false;
 try{bgm.load()}catch(e){}
 function musBtn(){document.getElementById('mus').classList.toggle('off',!musOn)}
 function startMusic(){musWant=true;var p=null;try{p=bgm.play()}catch(e){}
