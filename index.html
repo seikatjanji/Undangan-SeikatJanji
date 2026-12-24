@@ -369,7 +369,16 @@
       .hero-inner { padding: 76px 18px 96px; }
       .hf-dove { width: 44px; height: 44px; top: 9%; left: 4%; }
       .hf-bell { width: 34px; height: 34px; bottom: 11%; right: 5%; }
-      .catalog { grid-template-columns: 1fr; gap: 44px; }
+      .catalog { grid-template-columns: repeat(2, 1fr); gap: 30px 12px; }
+      .prod-info { padding-top: 12px; }
+      .prod-name { font-size: .92rem; }
+      .prod-desc { font-size: .76rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .prod-price .now { font-size: .98rem; }
+      .prod-price .was, .prod-price .per { font-size: .68rem; }
+      .prod-actions { gap: 6px; margin-top: 12px; }
+      .prod-actions .btn { min-height: 40px; padding: 8px 4px; font-size: .62rem; }
+      .btn-try { margin-top: 6px; min-height: 40px; padding: 8px 6px; font-size: .6rem; line-height: 1.35; }
+      .badge { top: 8px; left: 8px; padding: 4px 9px; font-size: .54rem; }
       .pricing-grid { grid-template-columns: 1fr; }
       .price-card { padding: 30px 24px; }
       .addon-card { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
@@ -583,6 +592,17 @@
     .taman-dialog { width: min(100%, 520px); }
     .taman-demo-frame { width: 100%; height: 100%; border: 0; background: #eef0e2; }
     .template-live-taman { background: #eef0e2; }
+    .mawar-dialog { width: min(100%, 520px); }
+    .mawar-demo-frame { width: 100%; height: 100%; border: 0; background: #faf3e8; }
+    .template-live-mawar { background: #faf3e8; }
+    /* Kartu Kelopak Mawar elegan: bingkai HP ramping di latar krem watercolor + gugus bunga sudut */
+    .prod-media.mawar-media { background: #faf3e8 url('https://seikatjanji.my.id/generator/assets/modern/mawar/latar-seksi-krem.webp') center / cover no-repeat; }
+    .mawar-media::before, .mawar-media::after { content: ""; position: absolute; width: 58%; aspect-ratio: 1; z-index: 1; pointer-events: none; background: url('https://seikatjanji.my.id/generator/assets/modern/mawar/bunga-besar-ringan.webp') center / contain no-repeat; mix-blend-mode: multiply; }
+    .mawar-media::before { top: -6%; left: -14%; transform: rotate(8deg); }
+    .mawar-media::after { bottom: -6%; right: -14%; transform: rotate(188deg); }
+    .mawar-phone { container-type: inline-size; position: absolute; z-index: 2; left: 50%; top: 5%; height: 86%; aspect-ratio: 9 / 19.2; transform: translateX(-50%); background: #17150f; border-radius: 26px; padding: 5px; box-shadow: 0 22px 44px rgba(74,52,40,.35), inset 0 0 0 1px rgba(255,255,255,.18); overflow: hidden; }
+    .mawar-phone iframe { position: absolute; left: 5px; top: 5px; width: 390px; height: 844px; border: 0; border-radius: 64px; transform-origin: top left; transform: scale(calc((100cqw - 10px) / 390px)); pointer-events: none; display: block; background: #faf3e8; }
+    .mawar-tag { position: absolute; z-index: 3; left: 50%; bottom: 3.2%; transform: translateX(-50%); white-space: nowrap; background: rgba(250,243,232,.92); color: #8a5a33; border: 1px solid rgba(201,163,92,.65); padding: 4px 12px; border-radius: 999px; font-size: .58rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
     /* ===== Pembeda visual template 1–4 (isi & struktur tetap sama) ===== */
     /* --- 1. Elegan Gold: tirai naik, fade-up murni, bingkai ganda emas, foto oval --- */
     .theme-gold .rx-l:not(.on), .theme-gold .rx-r:not(.on) { transform: translateY(38px); }
@@ -833,7 +853,7 @@
         <div class="sec-head rv">
           <p class="sec-kicker">Katalog Template</p>
           <h2>Pilih Tema Undangan Kalian</h2>
-          <p class="sec-sub">Delapan belas tema dengan karakter berbeda — klik Demo untuk melihat contohnya, atau Coba Demo untuk langsung membayangkan undangan kalian dengan nama, tanggal, dan foto kalian sendiri.</p>
+          <p class="sec-sub">Sembilan belas tema dengan karakter berbeda — klik Demo untuk melihat contohnya, atau Coba Demo untuk langsung membayangkan undangan kalian dengan nama, tanggal, dan foto kalian sendiri.</p>
         </div>
         <div class="cat-tabs" role="group" aria-label="Filter kategori template">
           <div class="cat-tabs-inner">
@@ -848,173 +868,30 @@
           </div>
         </div>
         <div class="catalog">
-          <article class="prod rv" data-cat="elegan">
-            <div class="prod-media prod-live"><iframe src="assets/elegan-gold.html?v=4&mini=1" title="Pratinjau mini Elegan Gold" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−51%</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Elegan Gold</h3>
-              <p class="prod-desc">Ivory, emas hangat, dan tipografi klasik untuk kesan mewah yang tenang.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp99.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="gold">Preview</button>
-                <button class="btn btn-outline demo-btn" type="button" data-theme="gold">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="gold">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="rustic">
-            <div class="prod-media prod-live"><iframe src="assets/rustic-scrapbook.html?v=3&mini=1" title="Pratinjau mini Rustic Scrapbook" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−51%</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Rustic Scrapbook</h3>
-              <p class="prod-desc">Kertas bertekstur, bunga kering, dan nuansa hangat untuk cerita yang intim.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp99.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="rustic">Preview</button>
-                <button class="btn btn-outline demo-btn" type="button" data-theme="rustic">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="rustic">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="modern">
-            <div class="prod-media prod-live"><iframe src="assets/minimal-modern.html?v=6&mini=1" title="Pratinjau mini Minimalis Modern" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−51%</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Minimalis Modern</h3>
-              <p class="prod-desc">Komposisi bersih, tegas, dan kontemporer untuk pasangan yang suka simpel.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp99.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="modern">Preview</button>
-                <button class="btn btn-outline demo-btn" type="button" data-theme="modern">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="modern">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
           <article class="prod rv" data-cat="floral">
-            <div class="prod-media prod-live"><iframe src="assets/floral-sage.html?v=3&mini=1" title="Pratinjau mini Floral Sage" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−51%</span></div>
+            <div class="prod-media prod-live mawar-media"><div class="mawar-phone"><iframe src="assets/kelopak-mawar.html?mini=1" title="Pratinjau mini Kelopak Mawar" tabindex="-1" loading="lazy"></iframe></div><span class="mawar-tag">Watercolor · Krem Emas</span><span class="badge badge-new">Baru</span></div>
             <div class="prod-info">
-              <h3 class="prod-name">Floral Sage</h3>
-              <p class="prod-desc">Hijau sage, melati putih, dan detail botani untuk suasana lembut dan segar.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp99.000</span><span class="per">Paket Dasar</span></div>
+              <h3 class="prod-name">Kelopak Mawar</h3>
+              <p class="prod-desc">Mawar watercolor krem dan emas — sampul full foto pengantin, ledakan kelopak saat dibuka, kelopak jatuh lembut di latar.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
               <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="sage">Preview</button>
-                <button class="btn btn-outline demo-btn" type="button" data-theme="sage">Demo</button>
+                <button class="btn btn-solid pv-btn" type="button" data-preview="mawar">Preview</button>
+                <button class="btn btn-outline mawar-demo-btn" type="button">Demo</button>
               </div>
-              <button class="btn btn-try try-btn" type="button" data-try="sage">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+              <button class="btn btn-try try-btn" type="button" data-try="mawar">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
             </div>
           </article>
           <article class="prod rv" data-cat="scrapbook">
-            <div class="prod-media prod-live"><iframe src="assets/paper-promise.html?mini=1" title="Pratinjau mini Surat Cinta" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−67%</span></div>
+            <div class="prod-media prod-live"><iframe src="assets/polaroid-kita.html?mini=1" title="Pratinjau mini Polaroid Kita" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
             <div class="prod-info">
-              <h3 class="prod-name">Surat Cinta</h3>
-              <p class="prod-desc">Scrapbook marun dan krem dengan polaroid, timeline kisah cinta, countdown, RSVP, serta detail kertas buatan tangan.</p>
+              <h3 class="prod-name">Polaroid Kita</h3>
+              <p class="prod-desc">Semua foto tampil sebagai cetakan polaroid miring bertumpuk, tali foto berjepit kayu, dan tulisan tangan di tiap frame.</p>
               <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
               <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="paper">Preview</button>
-                <button class="btn btn-outline paper-demo-btn" type="button">Demo</button>
+                <button class="btn btn-solid pv-btn" type="button" data-preview="polaroid">Preview</button>
+                <button class="btn btn-outline polaroid-demo-btn" type="button">Demo</button>
               </div>
-              <button class="btn btn-try try-btn" type="button" data-try="paper">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="heritage">
-            <div class="prod-media prod-live"><iframe src="assets/heritage.html?mini=1" title="Pratinjau mini Heritage" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Heritage</h3>
-              <p class="prod-desc">Nuansa cat air ivory yang lembut: dusty blue dan emas, foto mempelai dalam bingkai oval emas, border bunga lush, serta aksen gunungan wayang.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="heritage">Preview</button>
-                <button class="btn btn-outline heritage-demo-btn" type="button">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="heritage">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="etnik">
-            <div class="prod-media prod-live"><iframe src="assets/etnik-bali.html?mini=1" title="Pratinjau mini Etnik Bali" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Etnik Bali</h3>
-              <p class="prod-desc">Marun pekat dan emas dengan ukiran sudut gaya Bali, nama mempelai kaligrafi, tirai cover meluncur ke atas, dan siluet gunungan di penutup.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="bali">Preview</button>
-                <button class="btn btn-outline bali-demo-btn" type="button">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="bali">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="modern">
-            <div class="prod-media prod-live"><iframe src="assets/sinema-senja.html?v=5&mini=1" title="Pratinjau mini Sinema Senja" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Sinema Senja</h3>
-              <p class="prod-desc">Sinematik malam ungu dan emas sampanye: foto layar penuh yang bergerak pelan, partikel cahaya melayang, medali orbit berputar, dan pita teks berjalan.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="senja">Preview</button>
-                <button class="btn btn-outline senja-demo-btn" type="button">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="senja">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="modern">
-            <div class="prod-media prod-live"><iframe src="assets/samudra-senja.html?mini=1" title="Pratinjau mini Samudra Senja" tabindex="-1" loading="lazy"></iframe><span class="badge badge-best">Terlaris</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Samudra Senja</h3>
-              <p class="prod-desc">Laut senja tanpa figur orang — matahari tenggelam berganti bulan terbit, burung pagi dan bintang berkelip di langitnya.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="samudra">Preview</button>
-                <button class="btn btn-outline samudra-demo-btn" type="button">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="samudra">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="elegan">
-            <div class="prod-media prod-live"><iframe src="assets/lentera-malam.html?mini=1" title="Pratinjau mini Lentera Malam" tabindex="-1" loading="lazy"></iframe><span class="badge badge-best">Terlaris</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Lentera Malam</h3>
-              <p class="prod-desc">Hitam elegan berlatar video prewedding yang mengikuti scroll, carousel kisah, dan animasi pop-up.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="lentera">Preview</button>
-                <button class="btn btn-outline lentera-demo-btn" type="button">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="lentera">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="scrapbook">
-            <div class="prod-media prod-live"><iframe src="assets/dua-tinta.html?mini=1" title="Pratinjau mini Dua Tinta" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Dua Tinta</h3>
-              <p class="prod-desc">Jurnal tinta di atas kertas bergaris — coretan pena dan sketsa tangan biru-merah yang playful.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="tinta">Preview</button>
-                <button class="btn btn-outline tinta-demo-btn" type="button">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="tinta">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="modern">
-            <div class="prod-media prod-live"><iframe src="assets/monokrom-editorial.html?mini=1" title="Pratinjau mini Monokrom Editorial" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Monokrom Editorial</h3>
-              <p class="prod-desc">Hitam-putih editorial majalah: masthead The Wedding Issue, tipografi raksasa, garis hairline, nol warna.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="monokrom">Preview</button>
-                <button class="btn btn-outline monokrom-demo-btn" type="button">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="monokrom">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
-            </div>
-          </article>
-          <article class="prod rv" data-cat="modern">
-            <div class="prod-media prod-live"><iframe src="assets/kertas-lipat.html?mini=1" title="Pratinjau mini Kertas Lipat" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
-            <div class="prod-info">
-              <h3 class="prod-name">Kertas Lipat</h3>
-              <p class="prod-desc">Origami bangau ber-facet pastel, panel lipatan kertas, dan transisi sobek saat undangan dibuka.</p>
-              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
-              <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="lipat">Preview</button>
-                <button class="btn btn-outline lipat-demo-btn" type="button">Demo</button>
-              </div>
-              <button class="btn btn-try try-btn" type="button" data-try="lipat">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+              <button class="btn btn-try try-btn" type="button" data-try="polaroid">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
             </div>
           </article>
           <article class="prod rv" data-cat="modern">
@@ -1043,30 +920,173 @@
               <button class="btn btn-try try-btn" type="button" data-try="bintang">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
             </div>
           </article>
-          <article class="prod rv" data-cat="scrapbook">
-            <div class="prod-media prod-live"><iframe src="assets/polaroid-kita.html?mini=1" title="Pratinjau mini Polaroid Kita" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
+          <article class="prod rv" data-cat="modern">
+            <div class="prod-media prod-live"><iframe src="assets/kertas-lipat.html?mini=1" title="Pratinjau mini Kertas Lipat" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
             <div class="prod-info">
-              <h3 class="prod-name">Polaroid Kita</h3>
-              <p class="prod-desc">Semua foto tampil sebagai cetakan polaroid miring bertumpuk, tali foto berjepit kayu, dan tulisan tangan di tiap frame.</p>
+              <h3 class="prod-name">Kertas Lipat</h3>
+              <p class="prod-desc">Origami bangau ber-facet pastel, panel lipatan kertas, dan transisi sobek saat undangan dibuka.</p>
               <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
               <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="polaroid">Preview</button>
-                <button class="btn btn-outline polaroid-demo-btn" type="button">Demo</button>
+                <button class="btn btn-solid pv-btn" type="button" data-preview="lipat">Preview</button>
+                <button class="btn btn-outline lipat-demo-btn" type="button">Demo</button>
               </div>
-              <button class="btn btn-try try-btn" type="button" data-try="polaroid">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+              <button class="btn btn-try try-btn" type="button" data-try="lipat">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="modern">
+            <div class="prod-media prod-live"><iframe src="assets/monokrom-editorial.html?mini=1" title="Pratinjau mini Monokrom Editorial" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Monokrom Editorial</h3>
+              <p class="prod-desc">Hitam-putih editorial majalah: masthead The Wedding Issue, tipografi raksasa, garis hairline, nol warna.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="monokrom">Preview</button>
+                <button class="btn btn-outline monokrom-demo-btn" type="button">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="monokrom">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="scrapbook">
+            <div class="prod-media prod-live"><iframe src="assets/dua-tinta.html?mini=1" title="Pratinjau mini Dua Tinta" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Dua Tinta</h3>
+              <p class="prod-desc">Jurnal tinta di atas kertas bergaris — coretan pena dan sketsa tangan biru-merah yang playful.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="tinta">Preview</button>
+                <button class="btn btn-outline tinta-demo-btn" type="button">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="tinta">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="modern">
+            <div class="prod-media prod-live"><iframe src="assets/sinema-senja.html?v=5&mini=1" title="Pratinjau mini Sinema Senja" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Sinema Senja</h3>
+              <p class="prod-desc">Sinematik malam ungu dan emas sampanye: foto layar penuh yang bergerak pelan, partikel cahaya melayang, medali orbit berputar, dan pita teks berjalan.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="senja">Preview</button>
+                <button class="btn btn-outline senja-demo-btn" type="button">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="senja">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="etnik">
+            <div class="prod-media prod-live"><iframe src="assets/etnik-bali.html?mini=1" title="Pratinjau mini Etnik Bali" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Etnik Bali</h3>
+              <p class="prod-desc">Marun pekat dan emas dengan ukiran sudut gaya Bali, nama mempelai kaligrafi, tirai cover meluncur ke atas, dan siluet gunungan di penutup.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="bali">Preview</button>
+                <button class="btn btn-outline bali-demo-btn" type="button">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="bali">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
             </div>
           </article>
           <article class="prod rv" data-cat="heritage">
-            <div class="prod-media prod-live"><iframe src="assets/kabar-cinta.html?mini=1" title="Pratinjau mini Kabar Cinta" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
+            <div class="prod-media prod-live"><iframe src="assets/heritage.html?mini=1" title="Pratinjau mini Heritage" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
             <div class="prod-info">
-              <h3 class="prod-name">Kabar Cinta</h3>
-              <p class="prod-desc">Halaman depan surat kabar vintage — nama kalian jadi headline raksasa, kisah cinta ditulis sebagai laporan berita berkolom.</p>
+              <h3 class="prod-name">Heritage</h3>
+              <p class="prod-desc">Nuansa cat air ivory yang lembut: dusty blue dan emas, foto mempelai dalam bingkai oval emas, border bunga lush, serta aksen gunungan wayang.</p>
               <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
               <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="kabar">Preview</button>
-                <button class="btn btn-outline kabar-demo-btn" type="button">Demo</button>
+                <button class="btn btn-solid pv-btn" type="button" data-preview="heritage">Preview</button>
+                <button class="btn btn-outline heritage-demo-btn" type="button">Demo</button>
               </div>
-              <button class="btn btn-try try-btn" type="button" data-try="kabar">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+              <button class="btn btn-try try-btn" type="button" data-try="heritage">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="scrapbook">
+            <div class="prod-media prod-live"><iframe src="assets/paper-promise.html?mini=1" title="Pratinjau mini Surat Cinta" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−67%</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Surat Cinta</h3>
+              <p class="prod-desc">Scrapbook marun dan krem dengan polaroid, timeline kisah cinta, countdown, RSVP, serta detail kertas buatan tangan.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="paper">Preview</button>
+                <button class="btn btn-outline paper-demo-btn" type="button">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="paper">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="floral">
+            <div class="prod-media prod-live"><iframe src="assets/floral-sage.html?v=3&mini=1" title="Pratinjau mini Floral Sage" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−51%</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Floral Sage</h3>
+              <p class="prod-desc">Hijau sage, melati putih, dan detail botani untuk suasana lembut dan segar.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp99.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="sage">Preview</button>
+                <button class="btn btn-outline demo-btn" type="button" data-theme="sage">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="sage">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="modern">
+            <div class="prod-media prod-live"><iframe src="assets/minimal-modern.html?v=6&mini=1" title="Pratinjau mini Minimalis Modern" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−51%</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Minimalis Modern</h3>
+              <p class="prod-desc">Komposisi bersih, tegas, dan kontemporer untuk pasangan yang suka simpel.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp99.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="modern">Preview</button>
+                <button class="btn btn-outline demo-btn" type="button" data-theme="modern">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="modern">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="rustic">
+            <div class="prod-media prod-live"><iframe src="assets/rustic-scrapbook.html?v=3&mini=1" title="Pratinjau mini Rustic Scrapbook" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−51%</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Rustic Scrapbook</h3>
+              <p class="prod-desc">Kertas bertekstur, bunga kering, dan nuansa hangat untuk cerita yang intim.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp99.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="rustic">Preview</button>
+                <button class="btn btn-outline demo-btn" type="button" data-theme="rustic">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="rustic">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="elegan">
+            <div class="prod-media prod-live"><iframe src="assets/elegan-gold.html?v=4&mini=1" title="Pratinjau mini Elegan Gold" tabindex="-1" loading="lazy"></iframe><span class="badge badge-sale">−51%</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Elegan Gold</h3>
+              <p class="prod-desc">Ivory, emas hangat, dan tipografi klasik untuk kesan mewah yang tenang.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp99.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="gold">Preview</button>
+                <button class="btn btn-outline demo-btn" type="button" data-theme="gold">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="gold">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="modern">
+            <div class="prod-media prod-live"><iframe src="assets/samudra-senja.html?mini=1" title="Pratinjau mini Samudra Senja" tabindex="-1" loading="lazy"></iframe><span class="badge badge-best">Terlaris</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Samudra Senja</h3>
+              <p class="prod-desc">Laut senja tanpa figur orang — matahari tenggelam berganti bulan terbit, burung pagi dan bintang berkelip di langitnya.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="samudra">Preview</button>
+                <button class="btn btn-outline samudra-demo-btn" type="button">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="samudra">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
+          <article class="prod rv" data-cat="elegan">
+            <div class="prod-media prod-live"><iframe src="assets/lentera-malam.html?mini=1" title="Pratinjau mini Lentera Malam" tabindex="-1" loading="lazy"></iframe><span class="badge badge-best">Terlaris</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Lentera Malam</h3>
+              <p class="prod-desc">Hitam elegan berlatar video prewedding yang mengikuti scroll, carousel kisah, dan animasi pop-up.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="lentera">Preview</button>
+                <button class="btn btn-outline lentera-demo-btn" type="button">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="lentera">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
             </div>
           </article>
           <article class="prod rv" data-cat="floral">
@@ -1082,17 +1102,17 @@
               <button class="btn btn-try try-btn" type="button" data-try="taman">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
             </div>
           </article>
-          <article class="prod rv" data-cat="floral">
-            <div class="prod-media prod-live"><iframe src="assets/kelopak-mawar.html?mini=1" title="Pratinjau mini Kelopak Mawar" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
+          <article class="prod rv" data-cat="heritage">
+            <div class="prod-media prod-live"><iframe src="assets/kabar-cinta.html?mini=1" title="Pratinjau mini Kabar Cinta" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
             <div class="prod-info">
-              <h3 class="prod-name">Kelopak Mawar</h3>
-              <p class="prod-desc">Mawar watercolor krem dan emas — sampul full foto pengantin, ledakan kelopak saat dibuka, kelopak jatuh lembut di latar.</p>
+              <h3 class="prod-name">Kabar Cinta</h3>
+              <p class="prod-desc">Halaman depan surat kabar vintage — nama kalian jadi headline raksasa, kisah cinta ditulis sebagai laporan berita berkolom.</p>
               <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
               <div class="prod-actions">
-                <button class="btn btn-solid pv-btn" type="button" data-preview="mawar">Preview</button>
-                <button class="btn btn-outline mawar-demo-btn" type="button">Demo</button>
+                <button class="btn btn-solid pv-btn" type="button" data-preview="kabar">Preview</button>
+                <button class="btn btn-outline kabar-demo-btn" type="button">Demo</button>
               </div>
-              <button class="btn btn-try try-btn" type="button" data-try="mawar">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+              <button class="btn btn-try try-btn" type="button" data-try="kabar">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
             </div>
           </article>
         </div>
