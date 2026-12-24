@@ -208,6 +208,12 @@ body.terbuka #musikBtn{display:flex}
   .b-kanan-atas{transform:scale(-1,-1)!important}.b-kiri-atas{transform:scaleY(-1)!important}
   .b-kanan-bawah,.cb-kanan-bawah{transform:scaleX(-1)!important}.cb-kanan-atas{transform:scale(-1,-1)!important}.cb-kiri-atas{transform:scaleY(-1)!important}
 }
+
+/* pop-up masuk berurutan */
+.pop-aktif .pop-target{opacity:0}
+.pop-aktif .pop-target.pop-masuk{animation:popMasuk .65s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--pop-delay,0ms)}
+@keyframes popMasuk{0%{opacity:0;transform:scale(.8) translateY(14px)}60%{opacity:1;transform:scale(1.05) translateY(-2px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@media (prefers-reduced-motion: reduce){.pop-aktif .pop-target{opacity:1}.pop-aktif .pop-target.pop-masuk{animation:none}}
 </style>
 </head>
 <body class="terkunci">
@@ -632,6 +638,27 @@ body.terbuka #musikBtn{display:flex}
       requestAnimationFrame(gambarLatar);
     })(0);
   }
+})();
+</script>
+<script>
+/* Pop-up masuk: elemen pill/label, kartu, ikon, foto membesar membal berurutan
+   saat seksinya terlihat digulir. Tanpa JS / reduced-motion: semua langsung tampil. */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('pop-aktif');
+  var SEL='.kicker,.mempelai-label,.pembatas,.hitung>div,.kartu,.ikon-lingkaran,.mempelai-foto,.galeri img,.bab,.thn,.btn-kalender,.penutup-foto';
+  var io=new IntersectionObserver(function(entri){
+    entri.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('pop-masuk'); io.unobserve(e.target); }
+    });
+  },{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.seksi').forEach(function(seksi){
+    seksi.querySelectorAll(SEL).forEach(function(el,i){
+      el.classList.add('pop-target');
+      el.style.setProperty('--pop-delay',Math.min(i*70,560)+'ms');
+      io.observe(el);
+    });
+  });
 })();
 </script>
 </body>
