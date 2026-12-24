@@ -1082,6 +1082,19 @@
               <button class="btn btn-try try-btn" type="button" data-try="taman">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
             </div>
           </article>
+          <article class="prod rv" data-cat="floral">
+            <div class="prod-media prod-live"><iframe src="assets/kelopak-mawar.html?mini=1" title="Pratinjau mini Kelopak Mawar" tabindex="-1" loading="lazy"></iframe><span class="badge badge-new">Baru</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Kelopak Mawar</h3>
+              <p class="prod-desc">Mawar watercolor krem dan emas — sampul full foto pengantin, ledakan kelopak saat dibuka, kelopak jatuh lembut di latar.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="mawar">Preview</button>
+                <button class="btn btn-outline mawar-demo-btn" type="button">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="mawar">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1129,7 +1142,7 @@
             <span class="active-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Undangan aktif selama 1 tahun</span>
             <p class="feat-head">Sudah termasuk</p>
             <ul>
-              <li>Bebas pilih <strong>1 tema</strong> dari katalog (18 tema)</li>
+              <li>Bebas pilih <strong>1 tema</strong> dari katalog (19 tema)</li>
               <li>Kartu nama tamu personal di sampul undangan</li>
               <li>Ayat suci, profil mempelai, hitung mundur (countdown)</li>
               <li>Jadwal acara &amp; peta lokasi</li>
@@ -1541,6 +1554,11 @@
     <iframe class="taman-demo-frame" data-src="assets/taman-kaca.html" title="Demo undangan Taman Kaca"></iframe>
   </dialog>
 
+  <dialog id="mawarDialog" class="mawar-dialog" aria-label="Demo lengkap Kelopak Mawar">
+    <button class="demo-close mawar-close" type="button" aria-label="Tutup demo Kelopak Mawar">×</button>
+    <iframe class="mawar-demo-frame" data-src="assets/kelopak-mawar.html" title="Demo undangan Kelopak Mawar"></iframe>
+  </dialog>
+
   <dialog id="tryDialog" class="try-dialog" aria-label="Coba demo dengan data sendiri">
     <div class="try-head">
       <button class="try-close" id="tryClose" type="button" aria-label="Tutup coba demo">×</button>
@@ -1635,7 +1653,7 @@
         bgmDemo.addEventListener('pause', function () { demoMusOn = false; demoMusBtn(); });
       }
       function stopFrameMusic(sel) { var f = document.querySelector(sel); if (f && f.contentWindow) { try { f.contentWindow.postMessage('kb-stop-music', '*'); } catch (e) {} } }
-      var FRAME_URLS = { '.paper-demo-frame': 'assets/paper-promise.html', '.heritage-demo-frame': 'assets/heritage.html', '.bali-demo-frame': 'assets/etnik-bali.html', '.senja-demo-frame': 'assets/sinema-senja.html?v=5', '.samudra-demo-frame': 'assets/samudra-senja.html', '.lentera-demo-frame': 'assets/lentera-malam.html', '.tinta-demo-frame': 'assets/dua-tinta.html', '.monokrom-demo-frame': 'assets/monokrom-editorial.html', '.lipat-demo-frame': 'assets/kertas-lipat.html', '.tiket-demo-frame': 'assets/tiket-berdua.html', '.bintang-demo-frame': 'assets/peta-bintang.html', '.polaroid-demo-frame': 'assets/polaroid-kita.html', '.kabar-demo-frame': 'assets/kabar-cinta.html', '.taman-demo-frame': 'assets/taman-kaca.html' };
+      var FRAME_URLS = { '.paper-demo-frame': 'assets/paper-promise.html', '.heritage-demo-frame': 'assets/heritage.html', '.bali-demo-frame': 'assets/etnik-bali.html', '.senja-demo-frame': 'assets/sinema-senja.html?v=5', '.samudra-demo-frame': 'assets/samudra-senja.html', '.lentera-demo-frame': 'assets/lentera-malam.html', '.tinta-demo-frame': 'assets/dua-tinta.html', '.monokrom-demo-frame': 'assets/monokrom-editorial.html', '.lipat-demo-frame': 'assets/kertas-lipat.html', '.tiket-demo-frame': 'assets/tiket-berdua.html', '.bintang-demo-frame': 'assets/peta-bintang.html', '.polaroid-demo-frame': 'assets/polaroid-kita.html', '.kabar-demo-frame': 'assets/kabar-cinta.html', '.taman-demo-frame': 'assets/taman-kaca.html', '.mawar-demo-frame': 'assets/kelopak-mawar.html' };
       function loadFrame(sel) { var f = document.querySelector(sel); if (f && !f.getAttribute('src')) { var u = f.getAttribute('data-src') || f.getAttribute('data-data-hatch-src') || FRAME_URLS[sel]; if (u) f.src = u; } }
       function openFrameDialog(dlg, sel, urlOverride) {
         var f = document.querySelector(sel);
@@ -1943,11 +1961,20 @@
       tamanDialog.addEventListener('click', function (event) {
         if (event.target === tamanDialog) tamanDialog.close();
       });
+      var mawarDialog = document.getElementById('mawarDialog');
+      document.querySelector('.mawar-demo-btn').addEventListener('click', function () {
+        openFrameDialog(mawarDialog, '.mawar-demo-frame');
+      });
+      document.querySelector('.mawar-close').addEventListener('click', function () { mawarDialog.close(); });
+      mawarDialog.addEventListener('close', function () { document.body.style.overflow = ''; stopFrameMusic('.mawar-demo-frame'); });
+      mawarDialog.addEventListener('click', function (event) {
+        if (event.target === mawarDialog) mawarDialog.close();
+      });
       /* ---------- Coba Demo: calon pelanggan mencoba tema dengan nama, tanggal & foto sendiri.
          Semua data hanya dipakai untuk pratinjau di perangkat ini — tidak disimpan, tidak dikirim. ---------- */
       var tryDialog = document.getElementById('tryDialog');
       var tryKey = 'gold';
-      var TRY_NAMES = { gold: 'Elegan Gold', rustic: 'Rustic Scrapbook', modern: 'Minimalis Modern', sage: 'Floral Sage', paper: 'Surat Cinta', heritage: 'Heritage', bali: 'Etnik Bali', senja: 'Sinema Senja', samudra: 'Samudra Senja', lentera: 'Lentera Malam', tinta: 'Dua Tinta', monokrom: 'Monokrom Editorial', lipat: 'Kertas Lipat', tiket: 'Tiket Berdua', bintang: 'Peta Bintang', polaroid: 'Polaroid Kita', kabar: 'Kabar Cinta', taman: 'Taman Kaca' };
+      var TRY_NAMES = { gold: 'Elegan Gold', rustic: 'Rustic Scrapbook', modern: 'Minimalis Modern', sage: 'Floral Sage', paper: 'Surat Cinta', heritage: 'Heritage', bali: 'Etnik Bali', senja: 'Sinema Senja', samudra: 'Samudra Senja', lentera: 'Lentera Malam', tinta: 'Dua Tinta', monokrom: 'Monokrom Editorial', lipat: 'Kertas Lipat', tiket: 'Tiket Berdua', bintang: 'Peta Bintang', polaroid: 'Polaroid Kita', kabar: 'Kabar Cinta', taman: 'Taman Kaca', mawar: 'Kelopak Mawar' };
       var TRY_FRAMES = {
         paper: { dlg: paperDialog, sel: '.paper-demo-frame' },
         heritage: { dlg: heritageDialog, sel: '.heritage-demo-frame' },
@@ -1962,7 +1989,8 @@
         bintang: { dlg: bintangDialog, sel: '.bintang-demo-frame' },
         polaroid: { dlg: polaroidDialog, sel: '.polaroid-demo-frame' },
         kabar: { dlg: kabarDialog, sel: '.kabar-demo-frame' },
-        taman: { dlg: tamanDialog, sel: '.taman-demo-frame' }
+        taman: { dlg: tamanDialog, sel: '.taman-demo-frame' },
+        mawar: { dlg: mawarDialog, sel: '.mawar-demo-frame' }
       };
       var pendingPhotos = {};
       function sendTryPhotos(sel) {
@@ -2119,7 +2147,8 @@
         bintang: { name: 'Peta Bintang', frame: 'assets/peta-bintang.html', now: 'Rp49.000', was: 'Rp149.000' },
         polaroid: { name: 'Polaroid Kita', frame: 'assets/polaroid-kita.html', now: 'Rp49.000', was: 'Rp149.000' },
         kabar: { name: 'Kabar Cinta', frame: 'assets/kabar-cinta.html', now: 'Rp49.000', was: 'Rp149.000' },
-        taman: { name: 'Taman Kaca', frame: 'assets/taman-kaca.html', now: 'Rp49.000', was: 'Rp149.000' }
+        taman: { name: 'Taman Kaca', frame: 'assets/taman-kaca.html', now: 'Rp49.000', was: 'Rp149.000' },
+        mawar: { name: 'Kelopak Mawar', frame: 'assets/kelopak-mawar.html', now: 'Rp49.000', was: 'Rp149.000' }
       };
       document.querySelectorAll('.pv-btn').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -2169,6 +2198,7 @@
         else if (pvKey === 'polaroid') trigger = document.querySelector('.polaroid-demo-btn');
         else if (pvKey === 'kabar') trigger = document.querySelector('.kabar-demo-btn');
         else if (pvKey === 'taman') trigger = document.querySelector('.taman-demo-btn');
+        else if (pvKey === 'mawar') trigger = document.querySelector('.mawar-demo-btn');
         else trigger = document.querySelector('.demo-btn[data-theme="' + pvKey + '"]');
         if (trigger) setTimeout(function () { trigger.click(); }, 60);
       });
