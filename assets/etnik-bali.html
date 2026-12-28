@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ayu &amp; Bagus — Etnik Bali</title>
+<title>Ayu &amp; Bagus — Etnik Pusaka</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#5E0B1B;--maroon-deep:#430714;--maroon-ink:#2e040d;--gold:#C9A227;--gold2:#e6c766;--gold-soft:#f0d98c;--cream:#f7efdd;--paper:#fdf8ec;--ink:#47202b;--ink-soft:#6f4b55;
@@ -50,7 +50,7 @@ p{line-height:1.8;font-size:1rem}
 .c-bl{bottom:10px;left:10px;transform:scaleY(-1)}
 .c-br{bottom:10px;right:10px;transform:scale(-1)}
 /* ---------- bingkai foto lengkung emas ---------- */
-.aframe{background:var(--maroon-deep);padding:5px;border:2px solid var(--gold);border-radius:170px 170px 12px 12px;box-shadow:0 0 0 5px rgba(201,162,39,.22),0 18px 34px rgba(46,4,13,.35);position:relative}
+.aframe{height:fit-content;background:var(--maroon-deep);padding:5px;border:2px solid var(--gold);border-radius:170px 170px 12px 12px;box-shadow:0 0 0 5px rgba(201,162,39,.22),0 18px 34px rgba(46,4,13,.35);position:relative}
 .aframe .ph{border-radius:168px 168px 10px 10px;overflow:hidden;aspect-ratio:3/3.7;background:linear-gradient(160deg,#8a2438,#5E0B1B)}
 .aframe img{display:block;width:100%;height:100%;object-fit:cover}
 .l .aframe{background:var(--paper);box-shadow:0 0 0 5px rgba(201,162,39,.18),0 16px 30px rgba(94,11,27,.22)}
@@ -129,7 +129,8 @@ p{line-height:1.8;font-size:1rem}
 /* ---------- galeri ---------- */
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
 .gal .aframe:nth-child(even){margin-top:24px}
-.gal figcaption{font:italic 600 1.05rem var(--serif);color:var(--gold-soft);padding-top:8px}
+.gal .aframe{align-self:start}
+.gal figcaption{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;font:italic 600 .95rem var(--serif);color:var(--maroon);background:rgba(247,239,221,.92);border:1px solid var(--gold);border-radius:20px;padding:2px 14px 3px;pointer-events:none;box-shadow:0 4px 12px rgba(46,4,13,.35);white-space:nowrap}
 /* ---------- video ---------- */
 .video-card{background:var(--paper);padding:10px 10px 14px;border:1.5px solid var(--gold);border-radius:16px;box-shadow:0 16px 30px rgba(94,11,27,.22);width:100%;max-width:390px}
 .video-thumb{position:relative}
@@ -171,14 +172,84 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
 .sico{width:54px;height:54px;display:grid;place-items:center;margin:0 auto;border-radius:50%;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;color:var(--gold);background:rgba(201,162,39,.08);position:relative;z-index:2;flex:none}
 .sico svg{width:27px;height:27px}
 .sec.l .sico{border-color:var(--maroon);outline-color:var(--maroon);color:var(--maroon);background:rgba(94,11,27,.05)}
-.cico{width:52px;height:52px;margin:0 auto 4px;display:grid;place-items:center;color:var(--gold)}
-.cico svg{width:36px;height:36px}
-.sec.l .cico{color:var(--maroon)}
+.cico{width:56px;height:56px;margin:0 auto 10px;display:grid;place-items:center;color:var(--gold);border:2px solid var(--gold);border-radius:50%;background:rgba(201,162,39,.08)}
+.cico svg{width:30px;height:30px}
+.sec.l .cico{color:var(--maroon);border-color:var(--maroon);background:rgba(94,11,27,.05)}
+.ev-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}
+.ev-row svg{width:17px;height:17px;flex:none;color:var(--gold)}
+
+/* ===== v2: efek saja yang diupgrade, identitas lama utuh ===== */
+html{scroll-snap-type:none}
+.fu{opacity:0;transform:translateY(46px) scale(.82);transition:opacity .55s ease,transform .85s cubic-bezier(.18,1.45,.32,1);transition-delay:var(--d,0s)}
+.fu.on{opacity:1;transform:none}
+.corner{opacity:0;transition:opacity .9s ease,transform 1s cubic-bezier(.2,1.3,.3,1)}
+.sec:not(.aktif) .corner{transform:translate(-26px,-26px)}
+.sec:not(.aktif) .c-tr{transform:scaleX(-1) translate(-26px,-26px)}
+.sec:not(.aktif) .c-bl{transform:scaleY(-1) translate(-26px,-26px)}
+.sec:not(.aktif) .c-br{transform:scale(-1) translate(-26px,-26px)}
+.sec.aktif .corner{opacity:.9}
+#cover .corner{opacity:.9}
+.float-o,.medal,.gun-sm{animation-play-state:paused}
+.sec.aktif .float-o,.sec.aktif .medal,.sec.aktif .gun-sm,#cover .float-o,#cover .gun-sm{animation-play-state:running}
+.hero-foto{width:min(46vw,175px)}
+.hero-foto img{animation:heroZoom 9s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+.sec:not(.aktif) .hero-foto img{animation-play-state:paused}
+canvas.petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.igpill{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--gold);color:var(--gold-soft);border-radius:30px;padding:7px 16px;font-family:var(--sans);font-size:.85rem;font-weight:700;text-decoration:none;background:rgba(201,162,39,.1)}
+.igpill svg{width:17px;height:17px}
+.atm{width:100%;max-width:390px;aspect-ratio:1.62;border-radius:18px;padding:20px 22px;text-align:left;color:var(--cream);position:relative;overflow:hidden;background:linear-gradient(135deg,#7d1328,var(--maroon) 45%,var(--maroon-ink));border:1.5px solid var(--gold);box-shadow:0 18px 34px rgba(46,4,13,.4)}
+.atm::before{content:"";position:absolute;inset:0;background-image:var(--patra);background-size:96px;opacity:.7}
+.atm::after{content:"";position:absolute;top:-40%;left:-70%;width:45%;height:190%;background:linear-gradient(100deg,transparent,rgba(240,217,140,.35),transparent);transform:rotate(12deg);transition:left 1.1s ease}
+.atm.on::after{left:130%}
+.atm>*{position:relative;z-index:2}
+.atm-top{display:flex;justify-content:space-between;align-items:baseline}
+.atm-bank{font-family:var(--serif);font-weight:700;letter-spacing:.22em;font-size:1.15rem;color:var(--gold-soft)}
+.atm-plat{font-family:var(--sans);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
+.atm-chiprow{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px}
+.atm-chip{width:42px;height:31px;border-radius:6px;background:linear-gradient(135deg,var(--gold-soft),var(--gold));box-shadow:inset 0 0 0 2px rgba(94,11,27,.35)}
+.atm-wave{color:var(--gold-soft);font-weight:700;letter-spacing:2px}
+.atm-no{font-family:ui-monospace,Menlo,monospace;font-size:1.42rem;letter-spacing:.14em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.atm-nama{font-family:var(--sans);font-size:.72rem;letter-spacing:.3em;margin-top:6px;color:var(--gold-soft)}
+.atm-btn{margin-top:14px;padding:9px 22px;font-size:.85rem}
+.gal .aframe{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;z-index:80;background:rgba(46,4,13,.94);display:none;place-items:center;padding:22px}
+#lightbox.on{display:grid}
+#lightbox img{max-width:100%;max-height:88svh;border:2px solid var(--gold);border-radius:14px}
+@media(prefers-reduced-motion:reduce){.fu{opacity:1;transform:none}.corner{opacity:.9}}
+
+/* ===== v4: cover + hero foto full layar (acuan v1) ===== */
+#cover{display:block;padding:0;overflow:hidden;background:var(--maroon-ink)}
+#cover::before,#cover::after{content:none}
+.cover-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;will-change:transform;transform:translateZ(0);animation:coverZoom 16s ease-out forwards}
+@keyframes coverZoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+.cover-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(46,4,13,.55),transparent 30%,transparent 38%,rgba(46,4,13,.78) 62%,rgba(46,4,13,.96) 90%)}
+#cover>.cover-atas,#cover>.cover-isi{position:absolute;z-index:3}
+.cover-atas{font-size:.62rem;letter-spacing:.26em;padding:0 20px;box-sizing:border-box;position:absolute;top:calc(7vh + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;color:var(--gold-soft);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.cover-isi{position:absolute;left:0;right:0;bottom:0;padding:0 24px calc(9vh + env(safe-area-inset-bottom,0px));text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+#cover .names{font-size:clamp(3.4rem,15vw,4.6rem);line-height:1.02;color:var(--cream);text-shadow:0 4px 26px rgba(0,0,0,.65)}
+#cover .names .amp{color:var(--gold2);font-size:.62em}
+#cover .tgl{color:var(--gold-soft);text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#cover .to{background:transparent;border:0;box-shadow:none;color:#efe0c0;padding:0;margin:6px 0 2px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#cover .to .cap{color:#efe0c0}
+#cover .to b{color:#fff;font-size:1.2rem}
+#cover .btn{padding:14px 38px}
+#hero{padding:0;overflow:hidden;background:var(--maroon-ink);justify-content:flex-end}
+.hero-foto-full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;will-change:transform;transform:translateZ(0)}
+#hero.aktif .hero-foto-full{animation:heroZoomFull 9s ease-out forwards}
+@keyframes heroZoomFull{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,4,13,.5),transparent 30%,transparent 46%,rgba(46,4,13,.72) 72%,var(--maroon-ink) 100%)}
+.hero-isi{position:relative;z-index:2;padding:0 24px calc(11vh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#hero .names{font-size:clamp(3.2rem,14vw,4.3rem);line-height:1.02;color:var(--cream);text-shadow:0 4px 26px rgba(0,0,0,.65)}
+#hero .names .amp{color:var(--gold2);font-size:.62em}
+#hero .cap,#hero p{color:var(--gold-soft);text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#hero .divider{color:var(--gold2)}
+@media(prefers-reduced-motion:reduce){.cover-foto,#hero.aktif .hero-foto-full{animation:none}}
 </style>
 </head>
 <body class="lock">
 <svg width="0" height="0" style="position:absolute"><defs>
-<!-- Ornamen ukiran sudut gaya Bali (gambar orisinal): sulur spiral + daun lancip -->
+<!-- Ornamen ukiran sudut lama (gambar orisinal): sulur spiral + daun lancip -->
 <symbol id="ukir" viewBox="0 0 120 120">
 <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
 <path d="M8 112C8 62 28 28 74 15c17-5 32 3 32 17 0 11-9 18-19 14-8-3-8-14 0-17 6-2 11 2 10 7"/>
@@ -220,6 +291,7 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
 <symbol id="i-rings" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l4.2 5.2L24 14.4 19.8 9.2 24 4z"/><circle cx="17.5" cy="30" r="10.5"/><circle cx="30.5" cy="30" r="10.5"/></g></symbol>
 <symbol id="i-cal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="3"/><path d="M7 19.5h34M15.5 5v8M32.5 5v8M15 27h4M22.5 27h4M30 27h4M15 34h4M22.5 34h4"/></g></symbol>
 <symbol id="i-clock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17.5"/><path d="M24 14.5V24l6.5 4"/></g></symbol>
+<symbol id="i-glass" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12l-1.8 12.5a4.3 4.3 0 0 1-8.4 0L9 6z"/><path d="M15 22.5V36M9 41h12"/><path d="M27 6h12l-1.8 12.5a4.3 4.3 0 0 1-8.4 0L27 6z"/><path d="M33 22.5V36M27 41h12"/></g></symbol>
 <symbol id="i-cake" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.8 17.2a2.4 2.4 0 1 1 4.4 0c0 1.7-2.2 2.9-2.2 2.9s-2.2-1.2-2.2-2.9z"/><path d="M24 20.1v3.4"/><path d="M17.5 31.5v-8h13v8"/><path d="M12.5 41.5v-10h23v10"/><path d="M8.5 41.5h31"/></g></symbol>
 <symbol id="i-pin" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43.5S10.5 30 10.5 19.8A13.5 13.5 0 0 1 37.5 19.8C37.5 30 24 43.5 24 43.5z"/><circle cx="24" cy="19.8" r="4.8"/></g></symbol>
 <symbol id="i-book" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 11.5C20.2 8.4 14.8 7.2 7.5 7.8v29.4c7.3-.6 12.7.6 16.5 3.7 3.8-3.1 9.2-4.3 16.5-3.7V7.8C33.2 7.2 27.8 8.4 24 11.5z"/><path d="M24 11.5v29.2"/></g></symbol>
@@ -235,35 +307,29 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
 
 <!-- COVER -->
 <div id="cover">
-  <span class="corner c-tl"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ukir"/></svg></span>
-  <span class="corner c-tr"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ukir"/></svg></span>
-  <span class="corner c-bl"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ukir"/></svg></span>
-  <span class="corner c-br"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ukir"/></svg></span>
-  <span class="float-o jepun" style="top:12%;left:9%">✿</span>
-  <span class="float-o" style="top:14%;right:9%;width:36px;height:36px;--a:8deg"><svg viewBox="0 0 100 100"><use href="#jpn"/></svg></span>
-  <span class="float-o jepun" style="bottom:16%;right:10%;--a:-6deg">✿</span>
-  <svg class="gun-sm" viewBox="0 0 160 210" aria-hidden="true"><use href="#gun"/></svg>
-  <div class="cap" style="color:var(--gold-soft)">Salam Sejahtera · Pernikahan</div>
-  <div class="aframe"><div class="ph"><img src="pasangan-hero.jpg" alt="Foto model pasangan pengantin dalam bingkai emas tema Etnik Bali" decoding="async" fetchpriority="high"></div></div>
-  <h1 class="names">Ayu<br><span class="amp">&amp;</span><br>Bagus</h1>
-  <div class="cap" style="border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:4px 14px;color:var(--gold-soft)">Sabtu, 20 Februari 2027</div>
-  <div class="to"><span class="cap" style="font-size:.62rem;color:var(--ink-soft)">Kepada Yth:</span><b id="guest">Bapak/Ibu/Saudara/i</b></div>
-  <button class="btn" id="open" type="button">Buka Undangan</button>
+  <img class="cover-foto" src="https://seikatjanji.my.id/generator/assets/modern/pusaka/hero.webp" alt="Foto model pasangan pengantin berbusana jas dan kebaya modern, tema Etnik Pusaka" decoding="async" fetchpriority="high">
+  <div class="cover-grad"></div>
+  <div class="cap cover-atas">Salam Sejahtera · Pernikahan</div>
+  <div class="cover-isi">
+    <h1 class="names">Ayu <span class="amp">&amp;</span> Bagus</h1>
+    <div class="cap tgl">Sabtu, 20 Februari 2027</div>
+    <div class="to"><span class="cap" style="font-size:.62rem">Kepada Yth:</span><b id="guest">Bapak/Ibu/Saudara/i</b></div>
+    <button class="btn" id="open" type="button">Buka Undangan</button>
+  </div>
 </div>
 
 <main class="wrap">
 <!-- PEMBUKA -->
 <section class="sec d" id="hero">
-  <span class="corner c-tl"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ukir"/></svg></span>
-  <span class="corner c-br"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ukir"/></svg></span>
-  <span class="float-o jepun" style="top:12%;left:9%">✿</span>
-  <span class="float-o" style="top:15%;right:8%;width:34px;height:34px;--a:10deg"><svg viewBox="0 0 100 100"><use href="#jpn"/></svg></span>
-  <div class="medal fu"><svg viewBox="0 0 100 100"><use href="#jpn"/></svg></div>
-  <div class="cap fu" style="--d:.12s;color:var(--gold-soft)">Salam Sejahtera</div>
-  <h1 class="names fu" style="--d:.24s">Ayu<br><span class="amp">&amp;</span><br>Bagus</h1>
-  <div class="divider fu" style="--d:.36s"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
-  <div class="cap fu" style="--d:.44s;color:var(--gold-soft)">Sabtu, 20 Februari 2027</div>
-  <p class="fu" style="--d:.52s;font-size:1.15rem">Taman Bhagawan, Tanjung Benoa<br><span class="cap" style="font-size:.68rem;color:var(--gold-soft)">Bali</span></p>
+  <img class="hero-foto-full" src="https://seikatjanji.my.id/generator/assets/modern/pusaka/hero.webp" alt="Foto pasangan pengantin berbusana jas dan kebaya modern" decoding="async">
+  <div class="hero-grad"></div>
+  <div class="hero-isi">
+    <div class="cap fu" style="color:var(--gold-soft)">Salam Sejahtera</div>
+    <h1 class="names fu" style="--d:.12s">Ayu <span class="amp">&amp;</span> Bagus</h1>
+    <div class="divider fu" style="--d:.24s"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
+    <div class="cap fu" style="--d:.32s;color:var(--gold-soft)">Sabtu, 20 Februari 2027</div>
+    <p class="fu" style="--d:.4s;font-size:1.15rem">Gedung Serbaguna Pusaka<br><span class="cap" style="font-size:.68rem;color:var(--gold-soft)">Pontianak</span></p>
+  </div>
   <div class="sw">GESER KE BAWAH ⌄</div>
 </section>
 
@@ -273,12 +339,12 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
   <span class="float-o" style="bottom:60px;right:16px;width:32px;height:32px;color:var(--gold);--a:-8deg"><svg viewBox="0 0 100 100"><use href="#jpn"/></svg></span>
   <div class="verse-card fu">
     <div class="sico" style="margin-bottom:14px"><svg viewBox="0 0 48 48"><use href="#i-book"/></svg></div>
-    <p class="ital">“Hendaknya engkau berdua tidak terpisah; nikmatilah hidup yang penuh, bermainlah bersama anak dan cucu, dan berbahagialah di rumahmu sendiri hingga akhir hayat.”</p>
-    <h3 style="color:var(--maroon);font-size:1.3rem;margin-top:12px;letter-spacing:.08em">Rgveda X.85.42</h3>
+    <p class="ital">“Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”</p>
+    <h3 style="color:var(--maroon);font-size:1.3rem;margin-top:12px;letter-spacing:.08em">QS. Ar-Rum: 21</h3>
   </div>
-  <div style="display:flex;gap:14px;width:100%;justify-content:center;margin-top:12px">
-    <div class="aframe fu" style="width:42%"><div class="ph"><img src="pasangan-hero.jpg" alt="Foto model pasangan pengantin berpelukan di taman bunga" loading="lazy" decoding="async"></div></div>
-    <div class="aframe fu" style="width:42%;margin-top:30px;--d:.18s"><div class="ph"><img src="pasangan-akad.jpg" alt="Foto model momen tukar cincin mempelai" loading="lazy" decoding="async"></div></div>
+  <div style="display:flex;gap:14px;width:100%;justify-content:center;align-items:flex-start;margin-top:12px">
+    <div class="aframe fu" style="width:42%"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-cerita.jpg" alt="Foto model pasangan pengantin berpelukan di taman bunga" loading="lazy" decoding="async"></div></div>
+    <div class="aframe fu" style="width:42%;margin-top:30px;--d:.18s"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-akad.jpg" alt="Foto model momen tukar cincin mempelai" loading="lazy" decoding="async"></div></div>
   </div>
 </section>
 
@@ -288,13 +354,15 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
   <h2 class="fu">Mempelai</h2>
   <div class="divider fu"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
   <p class="fu">Atas berkat dan rahmat Tuhan Yang Maha Esa, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberi doa restu pada acara pernikahan kami.</p>
-  <div class="aframe fu" style="width:62%"><div class="ph"><img src="mempelai-wanita.jpg" alt="Foto model mempelai wanita bergaun putih — profil Ayu" loading="lazy" decoding="async"></div></div>
+  <div class="aframe fu" style="width:62%"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/mempelai-wanita.jpg" alt="Foto model mempelai wanita bergaun putih — profil Ayu" loading="lazy" decoding="async"></div></div>
   <h3 class="fu" style="font-size:1.75rem;color:var(--gold-soft)">Ayu Saraswati, S.E.</h3>
-  <div class="ortu fu"><span class="ortu-label">Putri kedua dari</span><b>Bapak Made Wirawan &amp; Ibu Rai Sukerti</b></div>
+  <a class="igpill fu" target="_blank" rel="noopener" href="https://instagram.com/ayu.demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>@ayu.demo</a>
+  <div class="ortu fu"><span class="ortu-label">Putri kedua dari</span><b>Bapak Hartono Wijaya &amp; Ibu Sari Wulandari</b></div>
   <div class="amp fu">&amp;</div>
-  <div class="aframe fu" style="width:62%"><div class="ph"><img src="mempelai-pria.jpg" alt="Foto model mempelai pria berjas hitam — profil Bagus" loading="lazy" decoding="async"></div></div>
+  <div class="aframe fu" style="width:62%"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/mempelai-pria.jpg" alt="Foto model mempelai pria berjas hitam — profil Bagus" loading="lazy" decoding="async"></div></div>
   <h3 class="fu" style="font-size:1.75rem;color:var(--gold-soft)">Bagus Wirawan, S.T.</h3>
-  <div class="ortu fu"><span class="ortu-label">Putra pertama dari</span><b>Bapak Wayan Sudirta &amp; Ibu Ayu Lestari</b></div>
+  <a class="igpill fu" target="_blank" rel="noopener" href="https://instagram.com/bagus.demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>@bagus.demo</a>
+  <div class="ortu fu"><span class="ortu-label">Putra pertama dari</span><b>Bapak Bambang Prasetyo &amp; Ibu Ratna Dewi</b></div>
 </section>
 
 <!-- COUNTDOWN -->
@@ -303,7 +371,7 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
   <div class="cap fu" style="color:var(--maroon)">Simpan tanggalnya</div>
   <h2 class="fu">Menuju Hari Bahagia</h2>
   <div class="divider fu"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
-  <div class="aframe fu cd-aframe"><div class="ph cd-slides"><img src="pasangan-hero.jpg" alt="Foto model pasangan pengantin berpelukan di taman bunga" loading="lazy" decoding="async"><img src="pasangan-akad.jpg" alt="Foto model momen tukar cincin mempelai" loading="lazy" decoding="async"><img src="cincin-detail.jpg" alt="Foto detail cincin emas di atas mawar putih" loading="lazy" decoding="async"><img src="pasangan-candid.jpg" alt="Foto model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"></div></div>
+  <div class="aframe fu cd-aframe"><div class="ph cd-slides"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-cerita.jpg" alt="Foto model pasangan pengantin berpelukan di taman bunga" loading="lazy" decoding="async"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-akad.jpg" alt="Foto model momen tukar cincin mempelai" loading="lazy" decoding="async"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/cincin-detail.jpg" alt="Foto detail cincin emas di atas mawar putih" loading="lazy" decoding="async"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-candid.jpg" alt="Foto model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"></div></div>
   <div class="cd fu">
     <div class="cd-cell"><div class="cd-num" id="cdD">0</div><span class="cd-lab">Hari</span></div>
     <div class="cd-cell"><div class="cd-num" id="cdH">0</div><span class="cd-lab">Jam</span></div>
@@ -320,20 +388,18 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
   <h2 class="fu">Rangkaian Acara</h2>
   <div class="divider fu"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
   <div class="event-card fu">
-    <svg class="gun-sm" viewBox="0 0 160 210" aria-hidden="true"><use href="#gun"/></svg>
     <div class="cico"><svg viewBox="0 0 48 48"><use href="#i-rings"/></svg></div>
     <h3>Akad Nikah</h3>
-    <div class="cap" style="margin:8px 0;color:var(--maroon)">Sabtu, 20 Februari 2027</div>
-    <p style="font-size:1.1rem">09.00 – 11.00 WITA</p>
-    <p><b>Taman Bhagawan</b><br>Jl. Pratama No. 70, Tanjung Benoa, Bali</p>
+    <div class="ev-row cap" style="color:var(--maroon)"><svg viewBox="0 0 48 48"><use href="#i-cal"/></svg>Sabtu, 20 Februari 2027</div>
+    <div class="ev-row" style="font-size:1.1rem"><svg viewBox="0 0 48 48"><use href="#i-clock"/></svg>09.00 – 11.00 WIB</div>
+    <div class="ev-row"><svg viewBox="0 0 48 48"><use href="#i-pin"/></svg><span><b>Gedung Serbaguna Pusaka</b><br>Jl. Merdeka No. 70, Pontianak</span></div>
   </div>
   <div class="event-card fu" style="--d:.15s">
-    <svg class="gun-sm" viewBox="0 0 160 210" aria-hidden="true"><use href="#gun"/></svg>
-    <div class="cico"><svg viewBox="0 0 48 48"><use href="#i-cake"/></svg></div>
+    <div class="cico"><svg viewBox="0 0 48 48"><use href="#i-glass"/></svg></div>
     <h3>Resepsi</h3>
-    <div class="cap" style="margin:8px 0;color:var(--maroon)">Sabtu, 20 Februari 2027</div>
-    <p style="font-size:1.1rem">12.00 – 15.00 WITA</p>
-    <p><b>Taman Bhagawan</b><br>Jl. Pratama No. 70, Tanjung Benoa, Bali</p>
+    <div class="ev-row cap" style="color:var(--maroon)"><svg viewBox="0 0 48 48"><use href="#i-cal"/></svg>Sabtu, 20 Februari 2027</div>
+    <div class="ev-row" style="font-size:1.1rem"><svg viewBox="0 0 48 48"><use href="#i-clock"/></svg>12.00 – 15.00 WIB</div>
+    <div class="ev-row"><svg viewBox="0 0 48 48"><use href="#i-pin"/></svg><span><b>Gedung Serbaguna Pusaka</b><br>Jl. Merdeka No. 70, Pontianak</span></div>
   </div>
 </section>
 
@@ -344,9 +410,9 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
   <div class="divider fu"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
   <div class="event-card fu">
     <div class="cico"><svg viewBox="0 0 48 48"><use href="#i-pin"/></svg></div>
-    <h3 style="font-family:var(--serif);font-size:2rem;letter-spacing:.06em">Taman Bhagawan</h3>
-    <p>Jl. Pratama No. 70, Tanjung Benoa<br>Kuta Selatan, Badung, Bali<br><span style="opacity:.75">Lokasi contoh untuk keperluan demo</span></p>
-    <a class="btn" style="margin-top:12px;background:linear-gradient(180deg,#7d1328,var(--maroon));color:var(--cream)" target="_blank" rel="noopener" href="https://maps.google.com/?q=Taman+Bhagawan+Tanjung+Benoa+Bali">Lihat Lokasi</a>
+    <h3 style="font-family:var(--serif);font-size:2rem;letter-spacing:.06em">Gedung Serbaguna Pusaka</h3>
+    <p>Jl. Merdeka No. 70<br>Pontianak, Kalimantan Barat<br><span style="opacity:.75">Lokasi contoh untuk keperluan demo</span></p>
+    <a class="btn" style="margin-top:12px;background:linear-gradient(180deg,#7d1328,var(--maroon));color:var(--cream)" target="_blank" rel="noopener" href="https://maps.google.com/?q=Gedung+Serbaguna+Pusaka+Pontianak">Lihat Lokasi</a>
   </div>
   <div class="cico fu" style="margin-top:30px"><svg viewBox="0 0 48 48"><use href="#i-shirt"/></svg></div>
   <h3 class="fu" style="font-size:1.65rem;margin-top:6px;color:var(--maroon)">Busana Acara</h3>
@@ -360,11 +426,11 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
   <h2 class="fu">Cerita Kami</h2>
   <div class="divider fu"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
   <div class="tl">
-    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="pasangan-hero.jpg" alt="Foto model pasangan pengantin — cerita pertama bertemu" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>JUN 2019</small><h3>Pertama Bertemu</h3><p>Bertemu di Pesta Kesenian Bali di Denpasar — sama-sama terpukau pada satu tarian yang sama.</p></div></div>
-    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="pasangan-candid.jpg" alt="Foto model pasangan pengantin tertawa — cerita menjadi dekat" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>JAN 2020</small><h3>Menjadi Dekat</h3><p>Sore-sore di Pantai Sanur dan obrolan panjang seusai kelas gamelan yang jadi kebiasaan.</p></div></div>
-    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="pasangan-akad.jpg" alt="Foto model momen tukar cincin — cerita bertemu keluarga" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>AGT 2025</small><h3>Bertemu Keluarga</h3><p>Datang melamar ke rumah kedua orang tua, membawa seserahan dan doa yang akhirnya terkabul.</p></div></div>
-    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="pasangan-hero.jpg" alt="Foto model pasangan pengantin — cerita lamaran" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>NOV 2026</small><h3>Lamaran</h3><p>Lamaran yang khidmat di rumah keluarga, disaksikan keluarga besar.</p></div></div>
-    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="pasangan-candid.jpg" alt="Foto model pasangan pengantin tertawa — cerita menikah" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>FEB 2027</small><h3>Menikah</h3><p>Di Bali, di hadapan keluarga dan sahabat, kami mengucap janji suci pernikahan.</p></div></div>
+    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-cerita.jpg" alt="Foto model pasangan pengantin — cerita pertama bertemu" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>JUN 2019</small><h3>Pertama Bertemu</h3><p>Bertemu di festival budaya kota — sama-sama terpukau pada satu pertunjukan yang sama.</p></div></div>
+    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-candid.jpg" alt="Foto model pasangan pengantin tertawa — cerita menjadi dekat" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>JAN 2020</small><h3>Menjadi Dekat</h3><p>Sore-sore di tepi sungai dan obrolan panjang seusai acara yang jadi kebiasaan.</p></div></div>
+    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-akad.jpg" alt="Foto model momen tukar cincin — cerita bertemu keluarga" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>AGT 2025</small><h3>Bertemu Keluarga</h3><p>Datang melamar ke rumah kedua orang tua, membawa seserahan dan doa yang akhirnya terkabul.</p></div></div>
+    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-cerita.jpg" alt="Foto model pasangan pengantin — cerita lamaran" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>NOV 2026</small><h3>Lamaran</h3><p>Lamaran yang khidmat di rumah keluarga, disaksikan keluarga besar.</p></div></div>
+    <div class="tl-item"><div class="aframe fu"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-candid.jpg" alt="Foto model pasangan pengantin tertawa — cerita menikah" loading="lazy" decoding="async"></div></div><div class="note fu" style="--d:.15s"><small>FEB 2027</small><h3>Menikah</h3><p>Di hadapan keluarga dan sahabat, kami mengucap janji suci pernikahan.</p></div></div>
   </div>
 </section>
 
@@ -374,10 +440,10 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
   <h2 class="fu">Album Kenangan</h2>
   <div class="divider fu"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
   <div class="gal">
-    <figure class="aframe fu"><div class="ph"><img src="pasangan-hero.jpg" alt="Foto galeri model pasangan pengantin berpelukan" loading="lazy" decoding="async"></div><figcaption style="color:var(--maroon)">Berdua</figcaption></figure>
-    <figure class="aframe fu" style="--d:.15s"><div class="ph"><img src="pasangan-akad.jpg" alt="Foto galeri model momen tukar cincin" loading="lazy" decoding="async"></div><figcaption style="color:var(--maroon)">Sanur</figcaption></figure>
-    <figure class="aframe fu" style="--d:.1s"><div class="ph"><img src="cincin-detail.jpg" alt="Foto galeri detail cincin emas di atas mawar putih" loading="lazy" decoding="async"></div><figcaption style="color:var(--maroon)">Ubud</figcaption></figure>
-    <figure class="aframe fu" style="--d:.25s"><div class="ph"><img src="pasangan-candid.jpg" alt="Foto galeri model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"></div><figcaption style="color:var(--maroon)">Janji</figcaption></figure>
+    <figure class="aframe fu"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-cerita.jpg" alt="Foto galeri model pasangan pengantin berpelukan" loading="lazy" decoding="async"></div><figcaption style="color:var(--maroon)">Berdua</figcaption></figure>
+    <figure class="aframe fu" style="--d:.15s"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-akad.jpg" alt="Foto galeri model momen tukar cincin" loading="lazy" decoding="async"></div><figcaption style="color:var(--maroon)">Sungai</figcaption></figure>
+    <figure class="aframe fu" style="--d:.1s"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/cincin-detail.jpg" alt="Foto galeri detail cincin emas di atas mawar putih" loading="lazy" decoding="async"></div><figcaption style="color:var(--maroon)">Taman</figcaption></figure>
+    <figure class="aframe fu" style="--d:.25s"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-candid.jpg" alt="Foto galeri model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"></div><figcaption style="color:var(--maroon)">Janji</figcaption></figure>
   </div>
   <p class="fu" style="color:var(--maroon)"><b>Lembaran kisah kami</b></p>
 </section>
@@ -389,7 +455,7 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
   <div class="divider fu"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
   <p class="fu">Sekilas momen kami sebelum hari bahagia.</p>
   <div class="video-card fu">
-    <div class="video-thumb"><img src="pasangan-akad.jpg" alt="Cuplikan video prewedding — foto model momen tukar cincin" loading="lazy" decoding="async"><button class="play-btn" id="videoPlay" type="button" aria-label="Putar video contoh"><span>▶</span></button></div>
+    <div class="video-thumb"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-akad.jpg" alt="Cuplikan video prewedding — foto model momen tukar cincin" loading="lazy" decoding="async"><button class="play-btn" id="videoPlay" type="button" aria-label="Putar video contoh"><span>▶</span></button></div>
     <p style="margin:10px 0 2px;font-size:.82rem;color:var(--ink-soft);font-family:var(--sans)">Contoh penempatan video — di undangan final, video prewedding pasangan tampil di sini.</p>
   </div>
 </section>
@@ -400,9 +466,9 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
   <h2 class="fu">Tanda Kasih</h2>
   <div class="divider fu"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
   <p class="fu">Doa dan kehadiran Bapak/Ibu sudah lebih dari cukup bagi kami. Bila berkenan memberi tanda kasih, kami sediakan pilihan berikut.</p>
-  <div class="aframe fu" style="width:min(58vw,230px)"><div class="ph"><img src="cincin-detail.jpg" alt="Foto detail cincin emas di atas mawar putih" loading="lazy" decoding="async"></div></div>
-  <div class="bank-card fu"><div class="cap" style="color:var(--maroon)">BCA</div><h3 style="font-size:1.9rem;letter-spacing:.08em;color:var(--maroon)">1234567890</h3><p>a.n. Ayu Saraswati</p><button class="btn o cp" data-n="1234567890" type="button">Salin Nomor</button></div>
-  <div class="bank-card fu" style="--d:.15s"><div class="cap" style="color:var(--maroon)">Mandiri</div><h3 style="font-size:1.9rem;letter-spacing:.08em;color:var(--maroon)">0987654321</h3><p>a.n. Bagus Wirawan</p><button class="btn o cp" data-n="0987654321" type="button">Salin Nomor</button></div>
+  <div class="aframe fu" style="width:min(58vw,230px)"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/cincin-detail.jpg" alt="Foto detail cincin emas di atas mawar putih" loading="lazy" decoding="async"></div></div>
+  <div class="atm fu"><div class="atm-top"><span class="atm-bank">BCA</span><span class="atm-plat">Platinum Wedding</span></div><div class="atm-chiprow"><span class="atm-chip"></span><span class="atm-wave">)))</span></div><div class="atm-no">1234 5678 90</div><div class="atm-nama">AYU SARASWATI</div><button class="btn cp atm-btn" data-n="1234567890" type="button">Salin Nomor</button></div>
+  <div class="atm fu"><div class="atm-top"><span class="atm-bank">Mandiri</span><span class="atm-plat">Platinum Wedding</span></div><div class="atm-chiprow"><span class="atm-chip"></span><span class="atm-wave">)))</span></div><div class="atm-no">0987 6543 21</div><div class="atm-nama">BAGUS WIRAWAN</div><button class="btn cp atm-btn" data-n="0987654321" type="button">Salin Nomor</button></div>
 </section>
 
 <!-- RSVP -->
@@ -420,26 +486,26 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;bord
     <small style="line-height:1.5;opacity:.72;font-family:var(--sans)">Mode demo: isian hanya tampil sementara di perangkat ini dan tidak dikirim.</small>
   </form>
   <div id="wishes">
-    <div class="w"><b>Made Wirawan &amp; Keluarga</b><p>Selamat menempuh hidup baru, semoga langgeng dan bahagia sampai akhir hayat.</p></div>
-    <div class="w"><b>Putu Ayu Lestari</b><p>Selamat untuk Ayu &amp; Bagus! Sampai jumpa di Tanjung Benoa.</p></div>
+    <div class="w"><b>Hartono Wijaya &amp; Keluarga</b><p>Selamat menempuh hidup baru, semoga langgeng dan bahagia sampai akhir hayat.</p></div>
+    <div class="w"><b>Dewi Anggraini</b><p>Selamat untuk Ayu &amp; Bagus! Sampai jumpa di hari bahagia.</p></div>
   </div>
 </section>
 
 <!-- PENUTUP -->
 <section class="sec l" id="tutup" style="justify-content:flex-start">
   <div class="gun-wrap fu"><svg viewBox="0 0 160 210" aria-hidden="true"><use href="#gun"/></svg></div>
-  <div class="aframe fu" style="width:min(52vw,190px)"><div class="ph"><img src="pasangan-candid.jpg" alt="Foto penutup model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"></div></div>
+  <div class="aframe fu" style="width:min(52vw,190px)"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/pusaka/pasangan-candid.jpg" alt="Foto penutup model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"></div></div>
   <h2 class="fu">Terima Kasih</h2>
   <div class="divider fu"><svg viewBox="0 0 34 22"><use href="#divi"/></svg></div>
   <p class="fu">Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir di hari bahagia kami. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih yang sebesar-besarnya.</p>
   <h1 class="names fu" style="font-size:3.2rem;color:var(--maroon);text-shadow:none">Ayu <span class="amp">&amp;</span> Bagus</h1>
   <h3 class="fu" style="color:var(--maroon)">#AyuMenemukanBagus</h3>
-  <div class="cap fu" style="color:var(--maroon)">20 Februari 2027 · Bali</div>
-  <a class="btn fu" target="_blank" rel="noopener" style="background:linear-gradient(180deg,#7d1328,var(--maroon));color:var(--cream)" href="https://wa.me/6285705030650?text=Halo%2C%20saya%20tertarik%20dengan%20template%20Etnik%20Bali.">Pesan tema ini</a>
+  <div class="cap fu" style="color:var(--maroon)">20 Februari 2027 · Pontianak</div>
+  <a class="btn fu" target="_blank" rel="noopener" style="background:linear-gradient(180deg,#7d1328,var(--maroon));color:var(--cream)" href="https://wa.me/6285705030650?text=Halo%2C%20saya%20tertarik%20dengan%20template%20Etnik%20Pusaka.">Pesan tema ini</a>
 </section>
 </main>
 <footer class="credit">
-  <img class="kb-logo" src="kabarbahagia-logo.png" alt="SeikatJanji" width="1459" height="400" loading="lazy" decoding="async">
+  <img class="kb-logo" src="https://seikatjanji.my.id/generator/assets/modern/pusaka/kabarbahagia-logo.png" alt="SeikatJanji" width="1459" height="400" loading="lazy" decoding="async">
   <p>Dibuat dengan ♥ oleh SeikatJanji</p>
   <small>Undangan Digital Elegan untuk Hari Bahagiamu</small>
 </footer>
@@ -454,7 +520,7 @@ $$('.fu').forEach(el=>io.observe(el));
 /* tirai cover meluncur ke atas ±900ms, lalu musik mulai + tombol musik muncul */
 $('#open').onclick=()=>{$('#cover').classList.add('gone');document.body.classList.remove('lock');$('#mus').classList.add('show');startMusic();setTimeout(()=>$('#cover').style.display='none',950)};
 /* Musik latar: satu file MP3 bersama untuk semua demo — mulai saat undangan dibuka */
-var _mini=location.search.indexOf('mini=1')>-1;var bgm=new Audio(_mini?'':'musik-latar.mp3');bgm.loop=true;bgm.preload=_mini?'none':'auto';var musOn=false,musWant=false,musRetryArmed=false;
+var _mini=location.search.indexOf('mini=1')>-1;var bgm=new Audio(_mini?'':'https://seikatjanji.my.id/generator/assets/modern/pusaka/musik-latar.mp3');bgm.loop=true;bgm.preload=_mini?'none':'auto';var musOn=false,musWant=false,musRetryArmed=false;
 try{bgm.load()}catch(e){}
 function musBtn(){$('#mus').classList.toggle('off',!musOn)}
 function startMusic(){musWant=true;var p=null;try{p=bgm.play()}catch(e){}
@@ -468,12 +534,12 @@ bgm.addEventListener('pause',function(){musOn=false;musBtn()});
 $('#mus').onclick=()=>{if(musOn)stopMusic();else startMusic()};
 window.addEventListener('message',function(e){if(e.data==='kb-stop-music')stopMusic()});
 /* countdown berdetak tiap detik */
-const T=new Date((new URLSearchParams(location.search).get('t')||'2027-02-20')+'T09:00:00+08:00').getTime();
+const T=new Date((new URLSearchParams(location.search).get('t')||'2027-02-20')+'T09:00:00+07:00').getTime();
 function tick(){let x=Math.max(0,T-Date.now());const v=[Math.floor(x/864e5),Math.floor(x/36e5)%24,Math.floor(x/6e4)%60,Math.floor(x/1e3)%60];
 ['cdD','cdH','cdM','cdS'].forEach((k,i)=>{const el=document.getElementById(k);if(el&&el.textContent!=v[i])el.textContent=v[i]})}
 tick();setInterval(tick,1000);
 const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
-$('#cal').onclick=()=>window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Ayu+%26+Bagus&dates=20270220T010000Z/20270220T070000Z&location=Taman+Bhagawan,+Tanjung+Benoa,+Bali','_blank');
+$('#cal').onclick=()=>window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Ayu+%26+Bagus&dates=20270220T010000Z/20270220T070000Z&location=Gedung+Serbaguna+Pusaka,+Pontianak','_blank');
 $$('.cp').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.n)}catch(e){}toast('Nomor rekening disalin')});
 $('#videoPlay').onclick=()=>toast('Video prewedding tampil di sini pada undangan final');
 $$('.tg button').forEach(b=>b.onclick=()=>{$$('.tg button').forEach(x=>x.classList.remove('act'));b.classList.add('act')});
@@ -488,7 +554,7 @@ $('#wishes').prepend(d);$('#f').reset();n=1;$('#n').textContent=1;toast('Pratinj
 (function(){try{
 var P=new URLSearchParams(location.search);
 var W=(P.get('w')||'').slice(0,40),G=(P.get('p')||'').slice(0,40),D=P.get('t')||'',V=(P.get('v')||'').slice(0,60);
-var SW='Ayu',SG='Bagus',SDL='Sabtu, 20 Februari 2027',SDP='20 Februari 2027',SDD='',VEN=['Taman Bhagawan'],SLOC='Taman Bhagawan, Tanjung Benoa, Bali',TZS='T09:00:00+08:00';
+var SW='Ayu',SG='Bagus',SDL='Sabtu, 20 Februari 2027',SDP='20 Februari 2027',SDD='',VEN=['Gedung Serbaguna Pusaka'],SLOC='Gedung Serbaguna Pusaka, Pontianak',TZS='T09:00:00+07:00';
 if(W||G||D||V){
 var MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],DN=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 var dl='',dp='',dd='';
@@ -506,8 +572,51 @@ if(document.title)document.title=rep(document.title);
 var cal=document.getElementById('cal');
 if(cal&&(W||G||D||V)){cal.onclick=function(){var s=D?new Date(D+TZS):new Date();if(isNaN(s.getTime()))s=new Date();var e=new Date(s.getTime()+5*36e5);function f(x){return x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'}window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Pernikahan '+(W||SW)+' & '+(G||SG))+'&dates='+f(s)+'/'+f(e)+'&location='+encodeURIComponent(V||SLOC),'_blank')}}
 }
-window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='kb-try-photos')return;function swap(file,url){if(!url)return;document.querySelectorAll('img').forEach(function(im){var s=(im.getAttribute('src')||'').split('?')[0];if(s.substring(s.length-file.length)===file)im.src=url})}swap('pasangan-hero.jpg',d.couple);swap('mempelai-wanita.jpg',d.bride);swap('mempelai-pria.jpg',d.groom)});
+window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='kb-try-photos')return;function swap(file,url){if(!url)return;document.querySelectorAll('img').forEach(function(im){var s=(im.getAttribute('src')||'').split('?')[0];if(s.substring(s.length-file.length)===file)im.src=url})}swap('pasangan-hero.jpg',d.couple);swap('hero.webp',d.couple);swap('mempelai-wanita.jpg',d.bride);swap('mempelai-pria.jpg',d.groom)});
 }catch(e){}})();
+</script>
+
+<script>
+/* v2 efek: seksi aktif, kelopak jatuh di belakang isi (seksi aktif saja), ledakan kelopak, lightbox */
+(function(){
+var secs=[...document.querySelectorAll('.sec')];
+var io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('aktif',e.isIntersecting)),{threshold:.25});
+secs.forEach(s=>{io2.observe(s);var c=document.createElement('canvas');c.className='petals';s.prepend(c);s._cv=c});
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sprite(){var c=document.createElement('canvas');c.width=c.height=24;var x=c.getContext('2d');
+var g=x.createRadialGradient(12,12,1,12,12,11);g.addColorStop(0,'rgba(240,217,140,.95)');g.addColorStop(.55,'rgba(201,162,39,.55)');g.addColorStop(1,'rgba(201,162,39,0)');
+x.fillStyle=g;x.beginPath();x.ellipse(12,12,6,11,0,0,7);x.fill();return c}
+var spr=sprite(),parts=new Map(),burst=[];
+function seed(s){var c=s._cv;c.width=s.clientWidth;c.height=s.clientHeight;
+parts.set(s,Array.from({length:16},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:5+Math.random()*8,v:.25+Math.random()*.5,ph:Math.random()*7})))}
+secs.forEach(seed);
+var t0=performance.now();
+function loop(t){requestAnimationFrame(loop);if(reduced)return;var dt=Math.min(50,t-t0);t0=t;
+secs.forEach(s=>{if(!s.classList.contains('aktif'))return;var c=s._cv,x=c.getContext('2d');
+if(c.width!==s.clientWidth||c.height!==s.clientHeight)seed(s);
+x.clearRect(0,0,c.width,c.height);
+parts.get(s).forEach(p=>{p.y+=p.v*dt/16;p.x+=Math.sin(t/900+p.ph)*.35;
+if(p.y>c.height+16){p.y=-16;p.x=Math.random()*c.width}
+x.save();x.translate(p.x,p.y);x.rotate(Math.sin(t/700+p.ph)*.7);x.globalAlpha=.75;
+x.drawImage(spr,-p.r,-p.r,p.r*2,p.r*2);x.restore()})});
+if(burst.length){var bc=document.getElementById('burstCv');if(bc){var bx=bc.getContext('2d');bx.clearRect(0,0,bc.width,bc.height);
+burst=burst.filter(p=>p.life>0);burst.forEach(p=>{p.x+=p.vx*dt/16;p.y+=p.vy*dt/16;p.vy+=.05*dt/16;p.life-=dt/1400;
+bx.save();bx.globalAlpha=Math.max(0,p.life);bx.translate(p.x,p.y);bx.rotate(p.rot+=.03);
+bx.drawImage(spr,-p.r,-p.r,p.r*2,p.r*2);bx.restore()});
+if(!burst.length)bc.remove()}}}
+requestAnimationFrame(loop);
+document.getElementById('open').addEventListener('click',function(){if(reduced)return;
+var bc=document.createElement('canvas');bc.id='burstCv';
+bc.style.cssText='position:fixed;inset:0;z-index:70;pointer-events:none';
+bc.width=innerWidth;bc.height=innerHeight;document.body.append(bc);
+for(var i=0;i<90;i++){var a=Math.random()*6.28,v=2+Math.random()*6;
+burst.push({x:innerWidth/2,y:innerHeight*.62,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.5,r:6+Math.random()*10,life:1,rot:Math.random()*7})}});
+/* lightbox galeri */
+var lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<img alt="Foto galeri ukuran penuh">';
+document.body.append(lb);
+document.querySelectorAll('.gal img').forEach(im=>im.addEventListener('click',()=>{lb.querySelector('img').src=im.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+})();
 </script>
 </body>
 </html>
