@@ -115,8 +115,7 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);opacity:0;background:var(--deep);color:#fff;padding:10px 22px;border-radius:24px;z-index:60;transition:.4s;font:600 .9rem var(--sans)}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .credit{background:var(--deep);color:#fff;text-align:center;padding:34px 22px calc(34px + env(safe-area-inset-bottom,0px))}
-.credit .cbrand{font:600 1.5rem var(--serif)}
-.credit .kb-logo{display:block;width:min(210px,68%);height:auto;margin:2px auto 6px}
+.credit .kb-logo{display:block;width:min(232px,72%);height:auto;margin:2px auto 4px}
 .credit p{font:600 .66rem var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.9;margin-top:6px;max-width:none}
 .rv,.rl,.rr,.zi{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .rv{transform:translateY(36px)}
@@ -130,19 +129,102 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
 .photo{width:min(64vw,230px);margin:0 auto}
 .photo img{aspect-ratio:3/3.4;object-fit:cover;border-radius:50%;background:#fffdf4;padding:6px;border:2px solid var(--accent);outline:1px solid var(--accent);outline-offset:3px;box-shadow:0 16px 30px rgba(0,0,0,.22)}
 .g-item img,.tl-item .tph img{border:1.5px solid var(--accent);padding:5px;background:#fffdf4}
+
+/* ===== v1 upgrade: cover+hero full foto, pop-up membal, kilau, ATM, galeri rapat ===== */
+#cover{padding:0;justify-content:flex-end}
+#cover::before{display:none}
+.cover-bg img{filter:none;transform:none;animation:heroZoom 16s ease-out both;will-change:transform}
+@keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,35,16,.28),transparent 34%,transparent 46%,rgba(51,35,16,.62) 72%,rgba(43,29,12,.94));z-index:1}
+#cover .content{margin:0;padding:0 28px calc(34px + env(safe-area-inset-bottom,0px));width:100%}
+#cover .small{margin-bottom:6px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+#cover .names{text-shadow:0 4px 22px rgba(0,0,0,.55)}
+#cover .date{margin:8px 0 2px}
+#cover .to{margin:14px auto 18px;padding:0;background:transparent;border:0;outline:0;box-shadow:none;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}#cover .to span{color:#f3d98b}#cover .date{text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.open{border-radius:999px;background:linear-gradient(135deg,#c99a4a,#aa7b32);border:1px solid #eccf8f;box-shadow:0 12px 26px rgba(0,0,0,.4);backdrop-filter:none}
+.float-ico,.gold-orn{display:none}
+/* hero full foto menetap */
+#hero{padding:0;min-height:100svh;position:relative;overflow:hidden;background:none;justify-content:flex-end}
+#hero .hero-bg{position:absolute;inset:0}
+#hero .hero-bg img{height:100%;object-fit:cover;animation:heroZoom 14s ease-out both;will-change:transform}
+#hero .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,35,16,.22),transparent 36%,transparent 48%,rgba(51,35,16,.6) 74%,var(--bg) 100%)}
+#hero .hero-in{position:relative;z-index:2;color:#fff;padding:0 26px 54px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#hero .kick{color:#eccf8f}
+#hero h3{font:600 clamp(3rem,13vw,4.6rem)/.95 var(--serif);text-shadow:0 4px 22px rgba(0,0,0,.55)}
+#hero p{color:#fff8ea}
+#hero .sec-meta{color:#fff8ea}#hero .sec-meta svg{stroke:#eccf8f}
+#hero .hint{background:rgba(255,250,240,.9);color:var(--deep)}
+#hero .brand,#hero .brand-note{display:none}
+/* pop-up membal stagger (ganti fade kaku) */
+.rv,.rl,.rr,.zi{opacity:0;transform:scale(.82) translateY(26px);transition:opacity .55s ease,transform .7s cubic-bezier(.34,1.56,.64,1);transition-delay:var(--d,0s)}
+.rl{transform:scale(.86) translateX(-40px)}.rr{transform:scale(.86) translateX(40px)}
+.on{opacity:1;transform:none}
+/* ornamen lama meluncur */
+.sec-ico,.ribbon{transition:transform .8s cubic-bezier(.34,1.4,.64,1),opacity .6s}
+.sec:not(.live) .sec-ico{transform:translateY(-26px) scale(.7);opacity:0}
+/* kilau jatuh belakang isi */
+.sec{position:relative}
+.sec>*{position:relative;z-index:2}
+canvas.kilau{position:absolute;inset:0;z-index:1;pointer-events:none}
+#ledakan{position:fixed;inset:0;z-index:30;pointer-events:none}
+/* IG mempelai */
+.ig-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border:1.5px solid var(--accent);border-radius:999px;color:var(--deep);text-decoration:none;font:700 .82rem var(--sans);background:var(--paper)}
+.ig-pill svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:2}
+/* galeri rapat + caption pill + lightbox */
+.g-item{position:relative;height:fit-content;align-self:start;cursor:zoom-in}
+.g-item img{border-radius:3px}
+.g-cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,250,240,.92);border:1px solid var(--accent);color:var(--deep);font:italic 600 .95rem var(--serif);padding:3px 16px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.tl-item .tph{height:fit-content;align-self:center}
+#lightbox{position:fixed;inset:0;z-index:70;background:rgba(30,20,8,.94);display:none;align-items:center;justify-content:center;padding:22px;cursor:zoom-out}
+#lightbox.show{display:flex}
+#lightbox img{max-height:88svh;object-fit:contain;border:2px solid var(--accent);background:#fffdf4;padding:6px}
+/* amplop ATM */
+.atm{position:relative;overflow:hidden;width:100%;max-width:400px;border-radius:16px;padding:22px 22px 20px;text-align:left;color:#fff8ea;background:linear-gradient(135deg,#8a6224,#aa7b32 45%,#6d4c1e);box-shadow:0 20px 38px rgba(109,76,30,.38);border:1px solid #eccf8f}
+.atm::after{content:"";position:absolute;top:-60%;bottom:-60%;width:70px;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-140px) rotate(18deg);transition:transform 1.1s ease .25s;pointer-events:none}
+.atm.on::after{transform:translateX(520px) rotate(18deg)}
+.atm .bank{font:600 1.5rem var(--serif);letter-spacing:.14em}
+.atm .plat{font:700 .6rem var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.atm .chip{width:44px;height:32px;border-radius:6px;background:linear-gradient(135deg,#f3d98b,#c99a4a);margin:16px 0 12px;position:relative}
+.atm .chip::before,.atm .chip::after{content:"";position:absolute;background:rgba(109,76,30,.55)}
+.atm .chip::before{left:0;right:0;top:50%;height:1.5px}
+.atm .chip::after{top:0;bottom:0;left:50%;width:1.5px}
+.atm .num{font:700 clamp(1.25rem,6vw,1.6rem) ui-monospace,Menlo,monospace;letter-spacing:.14em;text-shadow:0 2px 3px rgba(0,0,0,.45)}
+.atm .own{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:8px;opacity:.95}
+.atm .cp{margin-top:16px;background:rgba(255,250,240,.95);color:var(--deep);border:none;border-radius:999px;padding:10px 22px;font:800 .88rem var(--sans);cursor:pointer}
+@media (prefers-reduced-motion: reduce){.rv,.rl,.rr,.zi{opacity:1;transform:none;transition:none}.cover-bg img,#hero .hero-bg img{animation:none}.atm::after{display:none}}
+
+/* ===== v2: semua pill membulat penuh, lembut elegan (tidak kotak) ===== */
+:root{--rad:28px}
+.btn,.open,.atm .cp,.tg button{border-radius:999px}
+.cd i{border-radius:999px}
+.ig-pill,.g-cap,.hint,.note small,.toast{border-radius:999px}
+.g-cap{padding:6px 20px}
+.ig-pill{padding:9px 20px}
+.hint{padding:10px 22px}
+.note small{padding:4px 14px}
+form#f input,form#f textarea{border-radius:999px;padding-left:20px;padding-right:20px}
+form#f textarea{border-radius:28px}
+.cnt{border-radius:999px;padding:8px 10px 8px 20px}
+.cnt button{border-radius:50%}
+#cover .to{border-radius:32px}
+.card,.verse,.ortu,.note,.w,form#f{border-radius:32px}
+.g-item img,.tl-item .tph img,.video-thumb img{border-radius:26px}
+.atm{border-radius:28px}
+.atm .chip{border-radius:10px}
+#lightbox img{border-radius:26px}
 </style>
 </head>
 <body>
 <section class="sec" id="hero">
-  <div class="ribbon">♛</div>
-  <div class="sec-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4.2 5.2L24 14.4 19.8 9.2 24 4z"/><circle cx="17.5" cy="30" r="10.5"/><circle cx="30.5" cy="30" r="10.5"/></svg></div>
-  <p class="kick">The Wedding of</p>
-  <h3>Nadia<br>&amp; Fajar</h3>
-  <p><b>Sabtu, 12 Desember 2026</b><br>Gedung Serbaguna<br>Bandung</p>
-  <div class="sec-meta"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="3"/><path d="M7 19.5h34M15.5 5v8M32.5 5v8M15 27h4M22.5 27h4M30 27h4M15 34h4M22.5 34h4"/></svg>12 · 12 · 2026</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43.5S10.5 30 10.5 19.8A13.5 13.5 0 0 1 37.5 19.8C37.5 30 24 43.5 24 43.5z"/><circle cx="24" cy="19.8" r="4.8"/></svg>Bandung</span></div>
-  <span class="hint">GESER KE BAWAH ⌄</span>
-  <div class="brand">Seikat<i>Janji</i></div>
-  <p class="brand-note">Dibuat dengan ♥ oleh SeikatJanji</p>
+  <div class="hero-bg"><img src="assets/modern/gold/pasangan-hero.webp" alt="Foto model pasangan pengantin berpelukan di taman bunga"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <p class="kick">The Wedding of</p>
+    <h3>Nadia &amp; Fajar</h3>
+    <p><b>Sabtu, 12 Juni 2027</b><br>Gedung Serbaguna, Bandung</p>
+    <div class="sec-meta"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="3"/><path d="M7 19.5h34M15.5 5v8M32.5 5v8"/></svg>12 · 06 · 2027</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43.5S10.5 30 10.5 19.8A13.5 13.5 0 0 1 37.5 19.8C37.5 30 24 43.5 24 43.5z"/><circle cx="24" cy="19.8" r="4.8"/></svg>Bandung</span></div>
+    <span class="hint">GESER KE BAWAH ⌄</span>
+  </div>
 </section>
 
 <!-- AYAT -->
@@ -151,8 +233,8 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
   <p class="kick rv">Ayat Suci</p>
   <div class="verse zi"><p>"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."</p><h3>QS. Ar-Rum: 21</h3></div>
   <div style="display:flex;gap:14px;justify-content:center;width:100%">
-    <div class="photo rl" style="width:44%"><img src="pasangan-hero.jpg" alt="Foto model pasangan pengantin berpelukan di taman bunga" loading="lazy" decoding="async"></div>
-    <div class="photo rr" style="width:44%;margin-top:26px"><img src="pasangan-akad.jpg" alt="Foto model momen tukar cincin mempelai" loading="lazy" decoding="async"></div>
+    <div class="photo rl" style="width:44%"><img src="assets/modern/gold/pasangan-hero.webp" alt="Foto model pasangan pengantin berpelukan di taman bunga" loading="lazy" decoding="async"></div>
+    <div class="photo rr" style="width:44%;margin-top:26px"><img src="assets/modern/gold/pasangan-akad.webp" alt="Foto model momen tukar cincin mempelai" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -161,12 +243,14 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
   <div class="sec-ico rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4.2 5.2L24 14.4 19.8 9.2 24 4z"/><circle cx="17.5" cy="30" r="10.5"/><circle cx="30.5" cy="30" r="10.5"/></svg></div>
   <h2 class="title rv">Mempelai</h2>
   <p class="rv">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberi doa restu pada hari bahagia kami.</p>
-  <div class="photo rl"><img src="mempelai-wanita.jpg" alt="Foto model mempelai wanita — profil Nadia" loading="lazy" decoding="async"></div>
+  <div class="photo rl"><img src="assets/modern/gold/mempelai-wanita.webp" alt="Foto model mempelai wanita — profil Nadia" loading="lazy" decoding="async"></div>
   <h3 class="pname rv">Nadia Prameswari, S.E.</h3>
+  <a class="ig-pill rv" href="https://instagram.com/nadia.demo" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10"/><circle cx="24" cy="24" r="8"/><circle cx="35.5" cy="12.5" r="1.8" fill="currentColor"/></svg>@nadia.demo</a>
   <div class="ortu rv"><span>Putri pertama dari</span><b>Bapak H. Surya Prameswari &amp; Ibu Hj. Ratna Dewanti</b></div>
   <div class="amp2 zi">&amp;</div>
-  <div class="photo rr"><img src="mempelai-pria.jpg" alt="Foto model mempelai pria — profil Fajar" loading="lazy" decoding="async"></div>
+  <div class="photo rr"><img src="assets/modern/gold/mempelai-pria.webp" alt="Foto model mempelai pria — profil Fajar" loading="lazy" decoding="async"></div>
   <h3 class="pname rv">Fajar Ramadhan, S.T.</h3>
+  <a class="ig-pill rv" href="https://instagram.com/fajar.demo" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10"/><circle cx="24" cy="24" r="8"/><circle cx="35.5" cy="12.5" r="1.8" fill="currentColor"/></svg>@fajar.demo</a>
   <div class="ortu rv"><span>Putra kedua dari</span><b>Bapak H. Ahmad Ramadhan &amp; Ibu Hj. Siti Maryam</b></div>
 </section>
 
@@ -175,7 +259,7 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
   <div class="sec-ico rv"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.5"/><path d="M24 14.5V24l6.5 4"/></svg></div>
   <p class="kick rv">Simpan Tanggalnya</p>
   <h2 class="title rv">Menuju Hari Bahagia</h2>
-  <div class="photo zi"><img src="pasangan-hero.jpg" alt="Foto model pasangan pengantin berpelukan di taman bunga" loading="lazy" decoding="async"></div>
+  <div class="photo zi"><img src="assets/modern/gold/pasangan-hero.webp" alt="Foto model pasangan pengantin berpelukan di taman bunga" loading="lazy" decoding="async"></div>
   <div class="cd rv"><div><i id="d">0</i><span>HARI</span></div><div><i id="h">0</i><span>JAM</span></div><div><i id="m">0</i><span>MENIT</span></div><div><i id="s">0</i><span>DETIK</span></div></div>
   <p class="rv">Merupakan kehormatan bagi kami apabila Bapak/Ibu berkenan hadir.</p>
   <button class="btn rv" id="cal" type="button">Simpan ke Kalender</button>
@@ -186,11 +270,11 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
   <div class="sec-ico rv"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="3"/><path d="M7 19.5h34M15.5 5v8M32.5 5v8M15 27h4M22.5 27h4M30 27h4M15 34h4M22.5 34h4"/></svg></div>
   <h2 class="title rv">Rangkaian Acara</h2>
   <div class="card event-card rl"><div class="sec-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4.2 5.2L24 14.4 19.8 9.2 24 4z"/><circle cx="17.5" cy="30" r="10.5"/><circle cx="30.5" cy="30" r="10.5"/></svg></div><h3>Akad Nikah</h3>
-    <p class="capx">Sabtu, 12 Desember 2026</p><p style="font-size:1.08rem">08.00 – 10.00 WIB</p>
+    <p class="capx">Sabtu, 12 Juni 2027</p><p style="font-size:1.08rem">08.00 – 10.00 WIB</p>
     <p><b>Gedung Serbaguna</b><br>Jl. Asia Afrika No. 8, Bandung</p>
     <a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Gedung+Serbaguna+Bandung">Lihat Lokasi</a></div>
   <div class="card event-card rr"><div class="sec-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21.8 17.2a2.4 2.4 0 1 1 4.4 0c0 1.7-2.2 2.9-2.2 2.9s-2.2-1.2-2.2-2.9z"/><path d="M24 20.1v3.4"/><path d="M17.5 31.5v-8h13v8"/><path d="M12.5 41.5v-10h23v10"/><path d="M8.5 41.5h31"/></svg></div><h3>Resepsi</h3>
-    <p class="capx">Sabtu, 12 Desember 2026</p><p style="font-size:1.08rem">11.00 – 14.00 WIB</p>
+    <p class="capx">Sabtu, 12 Juni 2027</p><p style="font-size:1.08rem">11.00 – 14.00 WIB</p>
     <p><b>Gedung Serbaguna</b><br>Jl. Asia Afrika No. 8, Bandung</p>
     <a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Gedung+Serbaguna+Bandung">Lihat Lokasi</a></div>
 </section>
@@ -213,9 +297,9 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
   <div class="sec-ico rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S9.5 30.8 9.5 19.6C9.5 13.8 13.4 10.5 17.5 10.5c2.7 0 5.1 1.4 6.5 3.7 1.4-2.3 3.8-3.7 6.5-3.7 4.1 0 8 3.3 8 9.1C38.5 30.8 24 41 24 41z"/></svg></div>
   <h2 class="title rv">Cerita Kami</h2>
   <div class="tl">
-    <div class="tl-item"><div class="tph rl"><img src="pasangan-hero.jpg" alt="Foto model pasangan pengantin — cerita pertama bertemu" loading="lazy" decoding="async"></div><div class="note rr"><small>FEBRUARI 2020</small><h3>Pertama Bertemu</h3><p>Bertemu di sebuah pameran seni — Nadia berhenti lama di depan lukisan yang sama dengan yang sedang Fajar kagumi.</p></div></div>
-    <div class="tl-item"><div class="tph rr"><img src="pasangan-candid.jpg" alt="Foto model pasangan pengantin tertawa — cerita lamaran" loading="lazy" decoding="async"></div><div class="note rl"><small>OKTOBER 2023</small><h3>Lamaran</h3><p>Di taman kota tempat pertama kali berjalan berdua, Fajar berlutut dengan cincin warisan neneknya.</p></div></div>
-    <div class="tl-item"><div class="tph rl"><img src="pasangan-akad.jpg" alt="Foto model momen tukar cincin — cerita menikah" loading="lazy" decoding="async"></div><div class="note rr"><small>DESEMBER 2026</small><h3>Menikah</h3><p>Di Bandung, di hadapan keluarga dan sahabat terdekat, kami mengucap janji suci.</p></div></div>
+    <div class="tl-item"><div class="tph rl"><img src="assets/modern/gold/pasangan-hero.webp" alt="Foto model pasangan pengantin — cerita pertama bertemu" loading="lazy" decoding="async"></div><div class="note rr"><small>FEBRUARI 2020</small><h3>Pertama Bertemu</h3><p>Bertemu di sebuah pameran seni — Nadia berhenti lama di depan lukisan yang sama dengan yang sedang Fajar kagumi.</p></div></div>
+    <div class="tl-item"><div class="tph rr"><img src="assets/modern/gold/pasangan-candid.webp" alt="Foto model pasangan pengantin tertawa — cerita lamaran" loading="lazy" decoding="async"></div><div class="note rl"><small>OKTOBER 2023</small><h3>Lamaran</h3><p>Di taman kota tempat pertama kali berjalan berdua, Fajar berlutut dengan cincin warisan neneknya.</p></div></div>
+    <div class="tl-item"><div class="tph rl"><img src="assets/modern/gold/pasangan-akad.webp" alt="Foto model momen tukar cincin — cerita menikah" loading="lazy" decoding="async"></div><div class="note rr"><small>JUNI 2027</small><h3>Menikah</h3><p>Di Bandung, di hadapan keluarga dan sahabat terdekat, kami mengucap janji suci.</p></div></div>
   </div>
 </section>
 
@@ -224,10 +308,10 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
   <div class="sec-ico rv"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="2"/><circle cx="17" cy="19" r="2.6"/><path d="M8.5 36l9-9.5 7 7 4.5-4.5 9 8"/></svg></div>
   <h2 class="title rv">Album Kenangan</h2>
   <div class="gal">
-    <div class="g-item zi"><img src="pasangan-hero.jpg" alt="Foto galeri model pasangan pengantin berpelukan" loading="lazy" decoding="async"></div>
-    <div class="g-item zi" style="--d:.12s"><img src="pasangan-akad.jpg" alt="Foto galeri model momen tukar cincin" loading="lazy" decoding="async"></div>
-    <div class="g-item zi" style="--d:.08s"><img src="cincin-detail.jpg" alt="Foto galeri detail cincin emas di atas mawar putih" loading="lazy" decoding="async"></div>
-    <div class="g-item zi" style="--d:.2s"><img src="pasangan-candid.jpg" alt="Foto galeri model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"></div>
+    <div class="g-item zi"><img src="assets/modern/gold/pasangan-hero.webp" alt="Foto galeri model pasangan pengantin berpelukan" loading="lazy" decoding="async"><span class="g-cap">Berdua</span></div>
+    <div class="g-item zi" style="--d:.12s"><img src="assets/modern/gold/pasangan-akad.webp" alt="Foto galeri model momen tukar cincin" loading="lazy" decoding="async"><span class="g-cap">Tukar Cincin</span></div>
+    <div class="g-item zi" style="--d:.08s"><img src="assets/modern/gold/cincin-detail.webp" alt="Foto galeri detail cincin emas di atas mawar putih" loading="lazy" decoding="async"><span class="g-cap">Cincin Kami</span></div>
+    <div class="g-item zi" style="--d:.2s"><img src="assets/modern/gold/pasangan-candid.webp" alt="Foto galeri model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"><span class="g-cap">Janji</span></div>
   </div>
   <h3 class="pname rv">Halaman-halaman kecil kami</h3>
 </section>
@@ -237,7 +321,7 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
   <div class="sec-ico rv"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="3"/><path d="M20.5 19.8L30 24l-9.5 4.2z"/></svg></div>
   <h2 class="title rv">Video Prewedding</h2>
   <p class="rv">Sekilas momen kami sebelum hari bahagia.</p>
-  <div class="card zi" style="padding:12px"><div class="video-thumb"><img src="pasangan-akad.jpg" alt="Cuplikan video prewedding — foto model momen tukar cincin" loading="lazy" decoding="async"><button class="play-btn" id="videoPlay" type="button" aria-label="Putar video contoh"><span>▶</span></button></div>
+  <div class="card zi" style="padding:12px"><div class="video-thumb"><img src="assets/modern/gold/pasangan-akad.webp" alt="Cuplikan video prewedding — foto model momen tukar cincin" loading="lazy" decoding="async"><button class="play-btn" id="videoPlay" type="button" aria-label="Putar video contoh"><span>▶</span></button></div>
   <p style="margin-top:10px;font-size:.82rem;color:var(--muted)">Contoh penempatan video — di undangan final, video prewedding pasangan tampil di sini.</p></div>
 </section>
 
@@ -246,9 +330,9 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
   <div class="sec-ico rv"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="25" rx="2"/><path d="M7.5 14.5L24 26l16.5-11.5"/></svg></div>
   <h2 class="title rv">Tanda Kasih</h2>
   <p class="rv">Doa dan kehadiran Bapak/Ibu sudah lebih dari cukup bagi kami. Bila berkenan memberi tanda kasih, kami sediakan pilihan berikut.</p>
-  <div class="photo zi" style="width:min(56vw,210px)"><img src="cincin-detail.jpg" alt="Foto detail cincin emas di atas mawar putih" loading="lazy" decoding="async"></div>
-  <div class="card bank-card rl"><p class="capx">BCA</p><h3 style="letter-spacing:.08em">1234567890</h3><p>a.n. Nadia Prameswari</p><button class="btn o cp" data-n="1234567890" type="button">Salin Nomor</button></div>
-  <div class="card bank-card rr"><p class="capx">Mandiri</p><h3 style="letter-spacing:.08em">0987654321</h3><p>a.n. Fajar Ramadhan</p><button class="btn o cp" data-n="0987654321" type="button">Salin Nomor</button></div>
+  <div class="photo zi" style="width:min(56vw,210px)"><img src="assets/modern/gold/cincin-detail.webp" alt="Foto detail cincin emas di atas mawar putih" loading="lazy" decoding="async"></div>
+  <div class="atm rl"><div class="bank bname">BCA</div><div class="plat">Platinum Wedding</div><div class="chip"></div><div class="num">1234567890</div><div class="own ban">a.n. Nadia Prameswari</div><button class="cp" data-n="1234567890" data-salin="1234567890" type="button">Salin Nomor</button></div>
+  <div class="atm rr"><div class="bank bname">Mandiri</div><div class="plat">Platinum Wedding</div><div class="chip"></div><div class="num">0987654321</div><div class="own ban">a.n. Fajar Ramadhan</div><button class="cp" data-n="0987654321" data-salin="0987654321" type="button">Salin Nomor</button></div>
 </section>
 
 <!-- RSVP -->
@@ -271,34 +355,30 @@ form#f input,form#f textarea{font:inherit;width:100%;padding:12px 14px;border-ra
 
 <!-- PENUTUP -->
 <section class="sec tint" id="tutup">
-  <div class="photo zi"><img src="pasangan-candid.jpg" alt="Foto penutup model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"></div>
+  <div class="photo zi"><img src="assets/modern/gold/pasangan-candid.webp" alt="Foto penutup model pasangan pengantin tertawa bahagia" loading="lazy" decoding="async"></div>
   <h2 class="title rv">Terima Kasih</h2>
   <p class="rv">Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir di hari bahagia kami. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih yang sebesar-besarnya.</p>
   <h3 class="pname big rv">Nadia &amp; Fajar</h3>
   <p class="rv" style="font:italic 600 1.3rem var(--serif);color:var(--accent)">#NadiaFajarSelamanya</p>
-  <p class="capx rv">12 Desember 2026</p>
+  <p class="capx rv">12 Juni 2027</p>
 </section>
 <footer class="credit">
-  <img class="kb-logo" src="kabarbahagia-logo.png" alt="SeikatJanji" width="1459" height="400">
+  <img class="kb-logo" src="assets/modern/gold/kabarbahagia-logo.png" alt="SeikatJanji" width="1459" height="400" loading="lazy" decoding="async">
   <p>Dibuat dengan <span style="color:#f2a49c">♥</span> oleh SeikatJanji</p>
 </footer>
 
 <div id="cover">
-  <span class="float-ico" style="top:9%;left:8%">♛</span>
-  <span class="float-ico" style="top:13%;right:9%;animation-delay:.8s">✦</span>
-  <span class="float-ico" style="bottom:9%;right:8%;animation-delay:1.4s">♛</span>
-  <span class="float-ico" style="bottom:11%;left:9%;animation-delay:.4s">✦</span>
-  <div class="cover-bg"><img src="pasangan-hero.jpg" alt="Latar foto model pasangan pengantin tema Elegan Gold"></div>
-  <span class="gold-orn orn-dove" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M40 8c-3.5.5-6.5 2.5-8 5.5C27 11 20.5 11.5 16 15c-3.5 2.8-5.5 7-5.5 11.5L5 33l7.5-1c2 3.5 6 5.5 10.5 5.5 7.5 0 13.5-5.5 14.5-13L44 17c-2.8.3-5.3-.5-7-2.3C38.8 12.8 40 10.5 40 8z"/><circle cx="33" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+  <div class="cover-bg"><img src="assets/modern/gold/pasangan-hero.webp" alt="Foto model pasangan pengantin berpelukan di taman bunga"></div><div class="cover-shade"></div>
   <div class="content">
     <div class="small">The wedding of</div>
-    <div class="frame"><img src="pasangan-hero.jpg" alt="Foto model pasangan pengantin berpelukan di taman bunga"><span class="gold-orn orn-rings" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3l4.5 5.5L24 14l-4.5-5.5L24 3z"/><circle cx="18" cy="29" r="11"/><circle cx="31" cy="29" r="11"/></svg></span><span class="gold-orn orn-sprig orn-sprig-l" aria-hidden="true"><svg viewBox="0 0 60 64"><path d="M10 60 C16 44 26 32 40 24"/><path d="M17 47 q-9-1-13-8 q9-1 13 8z"/><path d="M24 37 q-10-3-13-12 q10 2 13 12z"/><path d="M31 29 q-4-10-13-13 q1 10 13 13z"/><path d="M48 30 q6 4 5 11 q-7-2-5-11z"/><circle cx="45" cy="17" r="2.4"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6" transform="rotate(72 45 17)"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6" transform="rotate(144 45 17)"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6" transform="rotate(216 45 17)"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6" transform="rotate(288 45 17)"/></svg></span><span class="gold-orn orn-sprig orn-sprig-r" aria-hidden="true"><svg viewBox="0 0 60 64"><path d="M10 60 C16 44 26 32 40 24"/><path d="M17 47 q-9-1-13-8 q9-1 13 8z"/><path d="M24 37 q-10-3-13-12 q10 2 13 12z"/><path d="M31 29 q-4-10-13-13 q1 10 13 13z"/><path d="M48 30 q6 4 5 11 q-7-2-5-11z"/><circle cx="45" cy="17" r="2.4"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6" transform="rotate(72 45 17)"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6" transform="rotate(144 45 17)"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6" transform="rotate(216 45 17)"/><ellipse cx="45" cy="9.5" rx="2.8" ry="4.6" transform="rotate(288 45 17)"/></svg></span></div>
-    <h2 class="names">Nadia<br>&amp; Fajar</h2>
-    <div class="date">12 · 12 · 2026</div>
+    <h2 class="names">Nadia &amp; Fajar</h2>
+    <div class="date">12 · 06 · 2027</div>
     <div class="to"><span>Kepada Yth:</span><b>Bapak/Ibu/Saudara/i</b></div>
     <button class="open" id="openBtn" type="button">Buka Undangan</button>
   </div>
 </div>
+<div id="lightbox"><img alt="Foto galeri ukuran penuh"></div>
+<canvas id="ledakan"></canvas>
 <button class="mus" id="mus" aria-label="Musik latar"><i></i><i></i><i></i></button>
 <div class="toast" id="t"></div>
 <script>
@@ -313,7 +393,7 @@ try{var g=new URLSearchParams(location.search).get('to');if(g){var gb=document.q
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
 document.querySelectorAll('.rv,.rl,.rr,.zi').forEach(function(el){io.observe(el)});
 // musik latar: satu file MP3 bersama untuk semua tema — mulai saat undangan dibuka
-var bgm=new Audio('musik-latar.mp3');bgm.loop=true;bgm.preload='auto';var musOn=false,musWant=false,musRetryArmed=false;
+var _mini=location.search.indexOf('mini=1')>-1;var bgm=new Audio(_mini?'':'musik-latar.mp3');bgm.loop=true;bgm.preload=_mini?'none':'auto';var musOn=false,musWant=false,musRetryArmed=false;
 try{bgm.load()}catch(e){}
 function musBtn(){document.getElementById('mus').classList.toggle('off',!musOn)}
 function startMusic(){musWant=true;var p=null;try{p=bgm.play()}catch(e){}
@@ -326,13 +406,13 @@ bgm.addEventListener('pause',function(){musOn=false;musBtn()});
 document.getElementById('mus').onclick=function(){if(musOn)stopMusic();else startMusic()};
 window.addEventListener('message',function(e){if(e.data==='kb-stop-music')stopMusic()});
 document.getElementById('openBtn').addEventListener('click',function(){document.getElementById('mus').classList.add('show');startMusic()});
-// hitung mundur (12 Desember 2026, 08.00 WIB)
-var T=new Date('2026-12-12T08:00:00+07:00');
+// hitung mundur (12 Juni 2027, 08.00 WIB)
+var T=new Date('2027-06-12T08:00:00+07:00');
 function tick(){var x=Math.max(0,T-Date.now());var v=[Math.floor(x/864e5),Math.floor(x/36e5)%24,Math.floor(x/6e4)%60,Math.floor(x/1e3)%60];
 ['d','h','m','s'].forEach(function(k,i){var el=document.getElementById(k);if(el&&el.textContent!=v[i]){el.textContent=v[i];el.style.transform='scale(1.25)';setTimeout(function(){el.style.transform=''},200)}})}
 tick();setInterval(tick,1000);
 var toast=function(m){var t=document.getElementById('t');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2000)};
-document.getElementById('cal').onclick=function(){window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Nadia+%26+Fajar&dates=20261212T010000Z/20261212T030000Z&location=Gedung+Serbaguna,+Bandung','_blank')};
+document.getElementById('cal').onclick=function(){window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Nadia+%26+Fajar&dates=20270612T010000Z/20270612T030000Z&location=Gedung+Serbaguna,+Bandung','_blank')};
 document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){try{navigator.clipboard.writeText(b.dataset.n)}catch(e){}toast('Nomor rekening disalin')}});
 document.querySelectorAll('.tg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tg button').forEach(function(x){x.classList.remove('act')});b.classList.add('act')}});
 var n=1;document.getElementById('pl').onclick=function(){document.getElementById('n').textContent=++n};document.getElementById('mn').onclick=function(){if(n>1)document.getElementById('n').textContent=--n};
@@ -340,6 +420,39 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var d=docum
 var b=document.createElement('b'),p=document.createElement('p');b.textContent=document.getElementById('nm').value;p.textContent=document.getElementById('ms').value;d.appendChild(b);d.appendChild(p);
 var w=document.getElementById('wishes');w.insertBefore(d,w.firstChild);document.getElementById('f').reset();n=1;document.getElementById('n').textContent=1;toast('Pratinjau ucapan ditambahkan')};
 var vp=document.getElementById('videoPlay');if(vp)vp.onclick=function(){toast('Video contoh — video prewedding pasangan tampil di undangan final')};
+
+// v1: stagger pop-up per seksi
+document.querySelectorAll('.sec').forEach(function(s){var i=0;s.querySelectorAll('.rv,.rl,.rr,.zi').forEach(function(el){if(!el.style.getPropertyValue('--d'))el.style.setProperty('--d',(i%8)*0.07+'s');i++})});
+// seksi aktif: ornamen meluncur + kilau hanya seksi tampil
+var aktif=new Set(),kurangGerak=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ioLive=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting);if(e.isIntersecting)aktif.add(e.target);else aktif.delete(e.target)})},{threshold:.12});
+document.querySelectorAll('.sec').forEach(function(s){ioLive.observe(s)});
+// kilau emas jatuh di belakang isi
+var sprite=document.createElement('canvas');sprite.width=sprite.height=24;var sg=sprite.getContext('2d');
+var gr=sg.createRadialGradient(12,12,0,12,12,12);gr.addColorStop(0,'rgba(236,207,143,.95)');gr.addColorStop(.5,'rgba(202,158,78,.45)');gr.addColorStop(1,'rgba(202,158,78,0)');
+sg.fillStyle=gr;sg.fillRect(0,0,24,24);
+var kanvas=[];
+document.querySelectorAll('.sec:not(#hero)').forEach(function(s){var c=document.createElement('canvas');c.className='kilau';s.prepend(c);
+var butir=[];for(var i=0;i<16;i++)butir.push({x:Math.random(),y:Math.random(),r:5+Math.random()*9,v:.0006+Math.random()*.0012,g:Math.random()*6.28});
+kanvas.push({s:s,c:c,butir:butir})});
+function ukuran(c){var r=c.parentElement.getBoundingClientRect();var w=Math.round(r.width),hh=Math.round(c.parentElement.offsetHeight);if(c.width!==w||c.height!==hh){c.width=w;c.height=hh}}
+function gambarKilau(){requestAnimationFrame(gambarKilau);if(kurangGerak||!aktif.size)return;
+kanvas.forEach(function(k){if(!aktif.has(k.s))return;ukuran(k.c);var x=k.c.getContext('2d');x.clearRect(0,0,k.c.width,k.c.height);
+k.butir.forEach(function(b){b.y+=b.v;b.g+=.02;if(b.y>1.02){b.y=-.02;b.x=Math.random()}
+x.globalAlpha=.45+.4*Math.sin(b.g);x.drawImage(sprite,b.x*k.c.width+Math.sin(b.g)*8,b.y*k.c.height,b.r*2,b.r*2)});x.globalAlpha=1})}
+requestAnimationFrame(gambarKilau);
+// ledakan kilau saat Buka
+document.getElementById('openBtn').addEventListener('click',function(){if(kurangGerak)return;
+var c=document.getElementById('ledakan');c.width=innerWidth;c.height=innerHeight;var x=c.getContext('2d');
+var ps=[];for(var i=0;i<90;i++){var a=Math.random()*6.283,v=1.5+Math.random()*5.5;
+ps.push({x:innerWidth/2,y:innerHeight*.62,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.2,r:5+Math.random()*11,l:1})}
+var t0=performance.now();(function ledak(t){var e=(t-t0)/1600;x.clearRect(0,0,c.width,c.height);
+if(e>=1)return;ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.vx*=.985;
+x.globalAlpha=Math.max(0,1-e);x.drawImage(sprite,p.x,p.y,p.r*2,p.r*2)});x.globalAlpha=1;requestAnimationFrame(ledak)})(t0)});
+// lightbox galeri
+var lb=document.getElementById('lightbox');
+document.querySelectorAll('.g-item').forEach(function(g){g.addEventListener('click',function(){lb.querySelector('img').src=g.querySelector('img').src;lb.classList.add('show')})});
+lb.addEventListener('click',function(){lb.classList.remove('show')});
 </script>
 </body>
 </html>
