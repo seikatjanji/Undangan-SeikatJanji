@@ -593,6 +593,8 @@
     .taman-demo-frame { width: 100%; height: 100%; border: 0; background: #eef0e2; }
     .template-live-taman { background: #eef0e2; }
     .mawar-dialog { width: min(100%, 520px); }
+    .ballroom-dialog { width: min(100%, 520px); }
+    .ballroom-demo-frame { width: 100%; height: 100%; border: 0; background: #0a1128; }
     .mawar-demo-frame { width: 100%; height: 100%; border: 0; background: #faf3e8; }
     .template-live-mawar { background: #faf3e8; }
     /* ===== Pembeda visual template 1–4 (isi & struktur tetap sama) ===== */
@@ -860,6 +862,19 @@
           </div>
         </div>
         <div class="catalog">
+          <article class="prod rv" data-cat="elegan">
+            <div class="prod-media"><img src="assets/sampul-katalog/ballroom-kristal.webp" alt="Sampul undangan digital Ballroom Kristal" width="600" height="600" loading="lazy" decoding="async"><span class="badge badge-new">Baru</span></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Ballroom Kristal</h3>
+              <p class="prod-desc">Ballroom biru malam mewah — lampu kristal, ukiran emas, ledakan kilau saat dibuka, amplop ala kartu ATM platinum.</p>
+              <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
+              <div class="prod-actions">
+                <button class="btn btn-solid pv-btn" type="button" data-preview="ballroom">Preview</button>
+                <button class="btn btn-outline ballroom-demo-btn" type="button">Demo</button>
+              </div>
+              <button class="btn btn-try try-btn" type="button" data-try="ballroom">Coba Demo — Pakai Nama &amp; Foto Kalian</button>
+            </div>
+          </article>
           <article class="prod rv" data-cat="floral">
             <div class="prod-media"><img src="assets/sampul-katalog/kelopak-mawar.webp" alt="Sampul undangan digital Kelopak Mawar" width="600" height="600" loading="lazy" decoding="async"><span class="badge badge-new">Baru</span></div>
             <div class="prod-info">
@@ -991,9 +1006,9 @@
             </div>
           </article>
           <article class="prod rv" data-cat="etnik">
-            <div class="prod-media"><img src="assets/sampul-katalog/etnik-bali.webp" alt="Sampul undangan digital Etnik Bali" width="600" height="600" loading="lazy" decoding="async"><span class="badge badge-new">Baru</span></div>
+            <div class="prod-media"><img src="assets/sampul-katalog/etnik-bali.webp" alt="Sampul undangan digital Etnik Nusantara" width="600" height="600" loading="lazy" decoding="async"><span class="badge badge-new">Baru</span></div>
             <div class="prod-info">
-              <h3 class="prod-name">Etnik Bali</h3>
+              <h3 class="prod-name">Etnik Nusantara</h3>
               <p class="prod-desc">Marun pekat dan emas dengan ukiran sudut gaya Bali, nama mempelai kaligrafi, tirai cover meluncur ke atas, dan siluet gunungan di penutup.</p>
               <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
               <div class="prod-actions">
@@ -1154,7 +1169,7 @@
             <span class="active-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Undangan aktif selama 1 tahun</span>
             <p class="feat-head">Sudah termasuk</p>
             <ul>
-              <li>Bebas pilih <strong>1 tema</strong> dari katalog (19 tema)</li>
+              <li>Bebas pilih <strong>1 tema</strong> dari katalog (20 tema)</li>
               <li>Kartu nama tamu personal di sampul undangan</li>
               <li>Ayat suci, profil mempelai, hitung mundur (countdown)</li>
               <li>Jadwal acara &amp; peta lokasi</li>
@@ -1506,9 +1521,9 @@
     <iframe class="heritage-demo-frame" data-src="assets/heritage.html" title="Demo undangan Heritage"></iframe>
   </dialog>
 
-  <dialog id="baliDialog" class="bali-dialog" aria-label="Demo lengkap Etnik Bali">
-    <button class="demo-close bali-close" type="button" aria-label="Tutup demo Etnik Bali">×</button>
-    <iframe class="bali-demo-frame" data-src="assets/etnik-bali.html" title="Demo undangan Etnik Bali"></iframe>
+  <dialog id="baliDialog" class="bali-dialog" aria-label="Demo lengkap Etnik Nusantara">
+    <button class="demo-close bali-close" type="button" aria-label="Tutup demo Etnik Nusantara">×</button>
+    <iframe class="bali-demo-frame" data-src="assets/etnik-bali.html" title="Demo undangan Etnik Nusantara"></iframe>
   </dialog>
 
   <dialog id="senjaDialog" class="senja-dialog" aria-label="Demo lengkap Sinema Senja">
@@ -1569,6 +1584,10 @@
   <dialog id="mawarDialog" class="mawar-dialog" aria-label="Demo lengkap Kelopak Mawar">
     <button class="demo-close mawar-close" type="button" aria-label="Tutup demo Kelopak Mawar">×</button>
     <iframe class="mawar-demo-frame" data-src="assets/kelopak-mawar.html" title="Demo undangan Kelopak Mawar"></iframe>
+  </dialog>
+  <dialog id="ballroomDialog" class="ballroom-dialog" aria-label="Demo lengkap Ballroom Kristal">
+    <button class="demo-close ballroom-close" type="button" aria-label="Tutup demo Ballroom Kristal">×</button>
+    <iframe class="ballroom-demo-frame" data-src="assets/ballroom-kristal.html" title="Demo undangan Ballroom Kristal"></iframe>
   </dialog>
 
   <dialog id="tryDialog" class="try-dialog" aria-label="Coba demo dengan data sendiri">
@@ -1665,7 +1684,7 @@
         bgmDemo.addEventListener('pause', function () { demoMusOn = false; demoMusBtn(); });
       }
       function stopFrameMusic(sel) { var f = document.querySelector(sel); if (f && f.contentWindow) { try { f.contentWindow.postMessage('kb-stop-music', '*'); } catch (e) {} } }
-      var FRAME_URLS = { '.paper-demo-frame': 'assets/paper-promise.html', '.heritage-demo-frame': 'assets/heritage.html', '.bali-demo-frame': 'assets/etnik-bali.html', '.senja-demo-frame': 'assets/sinema-senja.html?v=5', '.samudra-demo-frame': 'assets/samudra-senja.html', '.lentera-demo-frame': 'assets/lentera-malam.html', '.tinta-demo-frame': 'assets/dua-tinta.html', '.monokrom-demo-frame': 'assets/monokrom-editorial.html', '.lipat-demo-frame': 'assets/kertas-lipat.html', '.tiket-demo-frame': 'assets/tiket-berdua.html', '.bintang-demo-frame': 'assets/peta-bintang.html', '.polaroid-demo-frame': 'assets/polaroid-kita.html', '.kabar-demo-frame': 'assets/kabar-cinta.html', '.taman-demo-frame': 'assets/taman-kaca.html', '.mawar-demo-frame': 'assets/kelopak-mawar.html' };
+      var FRAME_URLS = { '.paper-demo-frame': 'assets/paper-promise.html', '.heritage-demo-frame': 'assets/heritage.html', '.bali-demo-frame': 'assets/etnik-bali.html', '.senja-demo-frame': 'assets/sinema-senja.html?v=5', '.samudra-demo-frame': 'assets/samudra-senja.html', '.lentera-demo-frame': 'assets/lentera-malam.html', '.tinta-demo-frame': 'assets/dua-tinta.html', '.monokrom-demo-frame': 'assets/monokrom-editorial.html', '.lipat-demo-frame': 'assets/kertas-lipat.html', '.tiket-demo-frame': 'assets/tiket-berdua.html', '.bintang-demo-frame': 'assets/peta-bintang.html', '.polaroid-demo-frame': 'assets/polaroid-kita.html', '.kabar-demo-frame': 'assets/kabar-cinta.html', '.taman-demo-frame': 'assets/taman-kaca.html', '.mawar-demo-frame': 'assets/kelopak-mawar.html', '.ballroom-demo-frame': 'assets/ballroom-kristal.html' };
       function loadFrame(sel) { var f = document.querySelector(sel); if (f && !f.getAttribute('src')) { var u = f.getAttribute('data-src') || f.getAttribute('data-data-hatch-src') || FRAME_URLS[sel]; if (u) f.src = u; } }
       function openFrameDialog(dlg, sel, urlOverride) {
         var f = document.querySelector(sel);
@@ -1982,11 +2001,20 @@
       mawarDialog.addEventListener('click', function (event) {
         if (event.target === mawarDialog) mawarDialog.close();
       });
+      var ballroomDialog = document.getElementById('ballroomDialog');
+      document.querySelector('.ballroom-demo-btn').addEventListener('click', function () {
+        openFrameDialog(ballroomDialog, '.ballroom-demo-frame');
+      });
+      document.querySelector('.ballroom-close').addEventListener('click', function () { ballroomDialog.close(); });
+      ballroomDialog.addEventListener('close', function () { document.body.style.overflow = ''; stopFrameMusic('.ballroom-demo-frame'); });
+      ballroomDialog.addEventListener('click', function (event) {
+        if (event.target === ballroomDialog) ballroomDialog.close();
+      });
       /* ---------- Coba Demo: calon pelanggan mencoba tema dengan nama, tanggal & foto sendiri.
          Semua data hanya dipakai untuk pratinjau di perangkat ini — tidak disimpan, tidak dikirim. ---------- */
       var tryDialog = document.getElementById('tryDialog');
       var tryKey = 'gold';
-      var TRY_NAMES = { gold: 'Elegan Gold', rustic: 'Rustic Scrapbook', modern: 'Minimalis Modern', sage: 'Floral Sage', paper: 'Surat Cinta', heritage: 'Heritage', bali: 'Etnik Bali', senja: 'Sinema Senja', samudra: 'Samudra Senja', lentera: 'Lentera Malam', tinta: 'Dua Tinta', monokrom: 'Monokrom Editorial', lipat: 'Kertas Lipat', tiket: 'Tiket Berdua', bintang: 'Peta Bintang', polaroid: 'Polaroid Kita', kabar: 'Kabar Cinta', taman: 'Taman Kaca', mawar: 'Kelopak Mawar' };
+      var TRY_NAMES = { gold: 'Elegan Gold', rustic: 'Rustic Scrapbook', modern: 'Minimalis Modern', sage: 'Floral Sage', paper: 'Surat Cinta', heritage: 'Heritage', bali: 'Etnik Nusantara', senja: 'Sinema Senja', samudra: 'Samudra Senja', lentera: 'Lentera Malam', tinta: 'Dua Tinta', monokrom: 'Monokrom Editorial', lipat: 'Kertas Lipat', tiket: 'Tiket Berdua', bintang: 'Peta Bintang', polaroid: 'Polaroid Kita', kabar: 'Kabar Cinta', taman: 'Taman Kaca', mawar: 'Kelopak Mawar', ballroom: 'Ballroom Kristal' };
       var TRY_FRAMES = {
         paper: { dlg: paperDialog, sel: '.paper-demo-frame' },
         heritage: { dlg: heritageDialog, sel: '.heritage-demo-frame' },
@@ -2002,7 +2030,8 @@
         polaroid: { dlg: polaroidDialog, sel: '.polaroid-demo-frame' },
         kabar: { dlg: kabarDialog, sel: '.kabar-demo-frame' },
         taman: { dlg: tamanDialog, sel: '.taman-demo-frame' },
-        mawar: { dlg: mawarDialog, sel: '.mawar-demo-frame' }
+        mawar: { dlg: mawarDialog, sel: '.mawar-demo-frame' },
+        ballroom: { dlg: ballroomDialog, sel: '.ballroom-demo-frame' }
       };
       var pendingPhotos = {};
       function sendTryPhotos(sel) {
@@ -2148,7 +2177,7 @@
         sage: { name: 'Floral Sage', frame: 'assets/floral-sage.html?v=3', now: 'Rp49.000', was: 'Rp99.000' },
         paper: { name: 'Surat Cinta', frame: 'assets/paper-promise.html', now: 'Rp49.000', was: 'Rp149.000' },
         heritage: { name: 'Heritage', img: 'assets/heritage.jpg', alt: 'Pratinjau besar tema Heritage', now: 'Rp49.000', was: 'Rp149.000' },
-        bali: { name: 'Etnik Bali', frame: 'assets/etnik-bali.html', now: 'Rp49.000', was: 'Rp149.000' },
+        bali: { name: 'Etnik Nusantara', frame: 'assets/etnik-bali.html', now: 'Rp49.000', was: 'Rp149.000' },
         senja: { name: 'Sinema Senja', frame: 'assets/sinema-senja.html?v=5', now: 'Rp49.000', was: 'Rp149.000' },
         samudra: { name: 'Samudra Senja', frame: 'assets/samudra-senja.html', now: 'Rp49.000', was: 'Rp149.000' },
         lentera: { name: 'Lentera Malam', frame: 'assets/lentera-malam.html', now: 'Rp49.000', was: 'Rp149.000' },
@@ -2160,7 +2189,8 @@
         polaroid: { name: 'Polaroid Kita', frame: 'assets/polaroid-kita.html', now: 'Rp49.000', was: 'Rp149.000' },
         kabar: { name: 'Kabar Cinta', frame: 'assets/kabar-cinta.html', now: 'Rp49.000', was: 'Rp149.000' },
         taman: { name: 'Taman Kaca', frame: 'assets/taman-kaca.html', now: 'Rp49.000', was: 'Rp149.000' },
-        mawar: { name: 'Kelopak Mawar', frame: 'assets/kelopak-mawar.html', now: 'Rp49.000', was: 'Rp149.000' }
+        mawar: { name: 'Kelopak Mawar', frame: 'assets/kelopak-mawar.html', now: 'Rp49.000', was: 'Rp149.000' },
+        ballroom: { name: 'Ballroom Kristal', frame: 'assets/ballroom-kristal.html', now: 'Rp49.000', was: 'Rp149.000' }
       };
       document.querySelectorAll('.pv-btn').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -2211,6 +2241,7 @@
         else if (pvKey === 'kabar') trigger = document.querySelector('.kabar-demo-btn');
         else if (pvKey === 'taman') trigger = document.querySelector('.taman-demo-btn');
         else if (pvKey === 'mawar') trigger = document.querySelector('.mawar-demo-btn');
+        else if (pvKey === 'ballroom') trigger = document.querySelector('.ballroom-demo-btn');
         else trigger = document.querySelector('.demo-btn[data-theme="' + pvKey + '"]');
         if (trigger) setTimeout(function () { trigger.click(); }, 60);
       });
