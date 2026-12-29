@@ -1035,7 +1035,7 @@
             <div class="prod-media"><img src="assets/sampul-katalog/surat-cinta.webp" alt="Sampul undangan digital Surat Cinta" width="600" height="600" loading="lazy" decoding="async"><span class="badge badge-sale">−67%</span></div>
             <div class="prod-info">
               <h3 class="prod-name">Surat Cinta</h3>
-              <p class="prod-desc">Scrapbook marun dan krem dengan polaroid, timeline kisah cinta, countdown, RSVP, serta detail kertas buatan tangan.</p>
+              <p class="prod-desc">Burgundy-emas elegan, sampul full foto bersih transisi pita emas, amplop ATM putih, pop-up membal.</p>
               <div class="prod-price"><span class="now">Rp49.000</span><span class="was">Rp149.000</span><span class="per">Paket Dasar</span></div>
               <div class="prod-actions">
                 <button class="btn btn-solid pv-btn" type="button" data-preview="paper">Preview</button>
@@ -1513,7 +1513,7 @@
 
   <dialog id="paperDialog" class="paper-dialog" aria-label="Demo lengkap Surat Cinta">
     <button class="demo-close paper-close" type="button" aria-label="Tutup demo Surat Cinta">×</button>
-    <iframe class="paper-demo-frame" data-src="assets/paper-promise.html" title="Demo undangan Surat Cinta"></iframe>
+    <iframe class="paper-demo-frame" data-src="assets/paper-promise.html?v=2" title="Demo undangan Surat Cinta"></iframe>
   </dialog>
 
   <dialog id="heritageDialog" class="heritage-dialog" aria-label="Demo lengkap Heritage">
@@ -1684,7 +1684,7 @@
         bgmDemo.addEventListener('pause', function () { demoMusOn = false; demoMusBtn(); });
       }
       function stopFrameMusic(sel) { var f = document.querySelector(sel); if (f && f.contentWindow) { try { f.contentWindow.postMessage('kb-stop-music', '*'); } catch (e) {} } }
-      var FRAME_URLS = { '.paper-demo-frame': 'assets/paper-promise.html', '.heritage-demo-frame': 'assets/heritage.html', '.bali-demo-frame': 'assets/etnik-bali.html', '.senja-demo-frame': 'assets/sinema-senja.html?v=5', '.samudra-demo-frame': 'assets/samudra-senja.html', '.lentera-demo-frame': 'assets/lentera-malam.html', '.tinta-demo-frame': 'assets/dua-tinta.html', '.monokrom-demo-frame': 'assets/monokrom-editorial.html', '.lipat-demo-frame': 'assets/kertas-lipat.html', '.tiket-demo-frame': 'assets/tiket-berdua.html', '.bintang-demo-frame': 'assets/peta-bintang.html', '.polaroid-demo-frame': 'assets/polaroid-kita.html', '.kabar-demo-frame': 'assets/kabar-cinta.html', '.taman-demo-frame': 'assets/taman-kaca.html', '.mawar-demo-frame': 'assets/kelopak-mawar.html', '.ballroom-demo-frame': 'assets/ballroom-kristal.html' };
+      var FRAME_URLS = { '.paper-demo-frame': 'assets/paper-promise.html?v=2', '.heritage-demo-frame': 'assets/heritage.html', '.bali-demo-frame': 'assets/etnik-bali.html', '.senja-demo-frame': 'assets/sinema-senja.html?v=5', '.samudra-demo-frame': 'assets/samudra-senja.html', '.lentera-demo-frame': 'assets/lentera-malam.html', '.tinta-demo-frame': 'assets/dua-tinta.html', '.monokrom-demo-frame': 'assets/monokrom-editorial.html', '.lipat-demo-frame': 'assets/kertas-lipat.html', '.tiket-demo-frame': 'assets/tiket-berdua.html', '.bintang-demo-frame': 'assets/peta-bintang.html', '.polaroid-demo-frame': 'assets/polaroid-kita.html', '.kabar-demo-frame': 'assets/kabar-cinta.html', '.taman-demo-frame': 'assets/taman-kaca.html', '.mawar-demo-frame': 'assets/kelopak-mawar.html', '.ballroom-demo-frame': 'assets/ballroom-kristal.html' };
       function loadFrame(sel) { var f = document.querySelector(sel); if (f && !f.getAttribute('src')) { var u = f.getAttribute('data-src') || f.getAttribute('data-data-hatch-src') || FRAME_URLS[sel]; if (u) f.src = u; } }
       function openFrameDialog(dlg, sel, urlOverride) {
         var f = document.querySelector(sel);
@@ -2175,7 +2175,7 @@
         rustic: { name: 'Rustic Scrapbook', frame: 'assets/rustic-scrapbook.html?v=4', now: 'Rp49.000', was: 'Rp99.000' },
         modern: { name: 'Minimalis Modern', frame: 'assets/minimal-modern.html?v=7', now: 'Rp49.000', was: 'Rp99.000' },
         sage: { name: 'Floral Sage', frame: 'assets/floral-sage.html?v=4', now: 'Rp49.000', was: 'Rp99.000' },
-        paper: { name: 'Surat Cinta', frame: 'assets/paper-promise.html', now: 'Rp49.000', was: 'Rp149.000' },
+        paper: { name: 'Surat Cinta', frame: 'assets/paper-promise.html?v=2', now: 'Rp49.000', was: 'Rp149.000' },
         heritage: { name: 'Heritage', img: 'assets/heritage.jpg', alt: 'Pratinjau besar tema Heritage', now: 'Rp49.000', was: 'Rp149.000' },
         bali: { name: 'Etnik Pusaka', frame: 'assets/etnik-bali.html', now: 'Rp49.000', was: 'Rp149.000' },
         senja: { name: 'Sinema Senja', frame: 'assets/sinema-senja.html?v=5', now: 'Rp49.000', was: 'Rp149.000' },
