@@ -90,6 +90,15 @@ h2.title{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:700;c
 .story .item{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 26px;margin-bottom:18px;box-shadow:0 10px 24px rgba(67,84,63,.1)}
 .story .yr{display:inline-block;background:var(--cream2);color:var(--sage);font-weight:800;font-size:12px;letter-spacing:.2em;padding:5px 16px;border-radius:999px;margin-bottom:10px}
 .story h3{font-family:"Cormorant Garamond",serif;font-size:27px;color:var(--sage)}
+/* KISAH foto + VIDEO */
+.story .item img{display:block;width:calc(100% + 52px);max-width:none;height:220px;object-fit:cover;margin:-24px -26px 18px;border-radius:26px 26px 0 0;border-bottom:2px solid var(--sage3)}
+.vwrap{position:relative;max-width:380px;margin:6px auto 0;border-radius:28px;overflow:hidden;border:2px solid var(--sage3);outline:1px solid rgba(220,232,210,.4);outline-offset:7px;box-shadow:0 22px 44px rgba(20,30,20,.45);background:#26331f}
+.vwrap video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.vplay{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(35,48,36,.14),transparent 40%,rgba(35,48,36,.58));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#f4f8ee;font:800 12.5px Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.vplay .ring{width:80px;height:80px;border-radius:50%;border:2px solid rgba(244,248,238,.92);background:rgba(67,84,63,.5);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 0 11px rgba(220,232,210,.16);animation:bob 2.2s ease-in-out infinite}
+.vplay svg{width:27px;height:27px;margin-left:5px;fill:#fff}
+.dark .divider:after{background:transparent;text-shadow:0 0 8px #33402f,0 0 8px #33402f,0 0 8px #33402f}
+.vcap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:7px 18px;border-radius:999px;background:rgba(249,251,246,.94);color:var(--sage);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
 /* GALERI */
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:400px;margin:0 auto}
 .gal figure{position:relative;border-radius:24px;overflow:hidden;border:1.5px solid var(--line);cursor:pointer}
@@ -211,9 +220,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--sage2)}
 <section class="leafbg" style="background-color:var(--cream2)"><div class="wrap">
   <div class="kicker pop">Cerita Kami</div><h2 class="title pop">Kisah Cinta</h2><div class="divider pop"></div>
   <div class="story">
-    <div class="item pop"><span class="yr">2022</span><h3>Pertama Bertemu</h3><p>Di sebuah kedai kopi kecil, obrolan singkat tentang buku berubah jadi percakapan sampai kedai tutup.</p></div>
-    <div class="item pop"><span class="yr">2024</span><h3>Menjalin Kasih</h3><p>Dua tahun saling mengenal, kami sepakat berjalan lebih serius dengan restu kedua keluarga.</p></div>
-    <div class="item pop"><span class="yr">2027</span><h3>Menikah</h3><p>Di taman yang hijau, Rizky melamar. Kini kami siap mengikat janji sehidup semati.</p></div>
+    <div class="item pop"><img src="assets/modern/floral/pasangan-candid.webp" alt="Wulan dan Rizky tertawa bersama"><span class="yr">2022</span><h3>Pertama Bertemu</h3><p>Di sebuah kedai kopi kecil, obrolan singkat tentang buku berubah jadi percakapan sampai kedai tutup.</p></div>
+    <div class="item pop"><img src="assets/modern/floral/cincin-detail.webp" alt="Cincin Wulan dan Rizky"><span class="yr">2024</span><h3>Menjalin Kasih</h3><p>Dua tahun saling mengenal, kami sepakat berjalan lebih serius dengan restu kedua keluarga.</p></div>
+    <div class="item pop"><img src="assets/modern/floral/pasangan-akad.webp" alt="Wulan dan Rizky bertukar cincin"><span class="yr">2027</span><h3>Menikah</h3><p>Di taman yang hijau, Rizky melamar. Kini kami siap mengikat janji sehidup semati.</p></div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="kicker pop">Video</div><h2 class="title pop">Video Prewedding</h2><div class="divider pop"></div>
+  <div class="vwrap pop">
+    <video id="prewedVideo" poster="assets/modern/floral/pasangan-hero.webp" preload="none" playsinline><source src="assets/modern/floral/video-prewedding.mp4" type="video/mp4"><source src="assets/modern/floral/video-prewedding.webm" type="video/webm"></video>
+    <button class="vplay" id="videoPlay" aria-label="Putar video prewedding"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Putar Video</button>
+    <div class="vcap">Wulan &amp; Rizky — Prewedding</div>
   </div>
 </div></section>
 
@@ -304,6 +322,12 @@ $$('.pop').forEach(el=>io.observe(el));
 const target=new Date('2027-06-12T08:00:00+07:00');
 setInterval(()=>{let d=Math.max(0,target-Date.now());
   cdD.textContent=d/864e5|0;cdH.textContent=d/36e5%24|0;cdM.textContent=d/6e4%60|0;cdS.textContent=d/1e3%60|0},1000);
+/* video prewedding: musik latar jeda selama video jalan */
+const vid=$('#prewedVideo'),vplay=$('#videoPlay');let bgWasPlaying=false;
+vplay.addEventListener('click',()=>{vplay.style.display='none';vid.controls=true;vid.play().catch(()=>{})});
+vid.addEventListener('play',()=>{bgWasPlaying=!audio.paused;if(bgWasPlaying){audio.pause();$('#music').textContent='✕'}});
+const resumeBg=()=>{if(bgWasPlaying){audio.play().catch(()=>{});$('#music').textContent='♪';bgWasPlaying=false}};
+vid.addEventListener('pause',resumeBg);vid.addEventListener('ended',resumeBg);
 /* galeri lightbox */
 $$('.gal figure').forEach(f=>f.addEventListener('click',()=>{
   $('#light img').src=f.querySelector('img').src;$('#light').classList.add('on')}));
