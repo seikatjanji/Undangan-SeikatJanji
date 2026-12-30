@@ -1513,12 +1513,12 @@
 
   <dialog id="paperDialog" class="paper-dialog" aria-label="Demo lengkap Surat Cinta">
     <button class="demo-close paper-close" type="button" aria-label="Tutup demo Surat Cinta">×</button>
-    <iframe class="paper-demo-frame" data-src="assets/paper-promise.html?v=2" title="Demo undangan Surat Cinta"></iframe>
+    <iframe class="paper-demo-frame" data-src="assets/paper-promise.html?v=3" title="Demo undangan Surat Cinta"></iframe>
   </dialog>
 
   <dialog id="heritageDialog" class="heritage-dialog" aria-label="Demo lengkap Heritage">
     <button class="demo-close heritage-close" type="button" aria-label="Tutup demo Heritage">×</button>
-    <iframe class="heritage-demo-frame" data-src="assets/heritage.html?v=2" title="Demo undangan Heritage"></iframe>
+    <iframe class="heritage-demo-frame" data-src="assets/heritage.html?v=3" title="Demo undangan Heritage"></iframe>
   </dialog>
 
   <dialog id="baliDialog" class="bali-dialog" aria-label="Demo lengkap Etnik Pusaka">
@@ -1583,11 +1583,11 @@
 
   <dialog id="mawarDialog" class="mawar-dialog" aria-label="Demo lengkap Kelopak Mawar">
     <button class="demo-close mawar-close" type="button" aria-label="Tutup demo Kelopak Mawar">×</button>
-    <iframe class="mawar-demo-frame" data-src="assets/kelopak-mawar.html" title="Demo undangan Kelopak Mawar"></iframe>
+    <iframe class="mawar-demo-frame" data-src="assets/kelopak-mawar.html?v=2" title="Demo undangan Kelopak Mawar"></iframe>
   </dialog>
   <dialog id="ballroomDialog" class="ballroom-dialog" aria-label="Demo lengkap Ballroom Kristal">
     <button class="demo-close ballroom-close" type="button" aria-label="Tutup demo Ballroom Kristal">×</button>
-    <iframe class="ballroom-demo-frame" data-src="assets/ballroom-kristal.html" title="Demo undangan Ballroom Kristal"></iframe>
+    <iframe class="ballroom-demo-frame" data-src="assets/ballroom-kristal.html?v=2" title="Demo undangan Ballroom Kristal"></iframe>
   </dialog>
 
   <dialog id="tryDialog" class="try-dialog" aria-label="Coba demo dengan data sendiri">
@@ -1684,7 +1684,7 @@
         bgmDemo.addEventListener('pause', function () { demoMusOn = false; demoMusBtn(); });
       }
       function stopFrameMusic(sel) { var f = document.querySelector(sel); if (f && f.contentWindow) { try { f.contentWindow.postMessage('kb-stop-music', '*'); } catch (e) {} } }
-      var FRAME_URLS = { '.paper-demo-frame': 'assets/paper-promise.html?v=2', '.heritage-demo-frame': 'assets/heritage.html?v=2', '.bali-demo-frame': 'assets/etnik-bali.html', '.senja-demo-frame': 'assets/sinema-senja.html?v=5', '.samudra-demo-frame': 'assets/samudra-senja.html', '.lentera-demo-frame': 'assets/lentera-malam.html', '.tinta-demo-frame': 'assets/dua-tinta.html', '.monokrom-demo-frame': 'assets/monokrom-editorial.html', '.lipat-demo-frame': 'assets/kertas-lipat.html', '.tiket-demo-frame': 'assets/tiket-berdua.html', '.bintang-demo-frame': 'assets/peta-bintang.html', '.polaroid-demo-frame': 'assets/polaroid-kita.html', '.kabar-demo-frame': 'assets/kabar-cinta.html', '.taman-demo-frame': 'assets/taman-kaca.html', '.mawar-demo-frame': 'assets/kelopak-mawar.html', '.ballroom-demo-frame': 'assets/ballroom-kristal.html' };
+      var FRAME_URLS = { '.paper-demo-frame': 'assets/paper-promise.html?v=3', '.heritage-demo-frame': 'assets/heritage.html?v=3', '.bali-demo-frame': 'assets/etnik-bali.html', '.senja-demo-frame': 'assets/sinema-senja.html?v=5', '.samudra-demo-frame': 'assets/samudra-senja.html', '.lentera-demo-frame': 'assets/lentera-malam.html', '.tinta-demo-frame': 'assets/dua-tinta.html', '.monokrom-demo-frame': 'assets/monokrom-editorial.html', '.lipat-demo-frame': 'assets/kertas-lipat.html', '.tiket-demo-frame': 'assets/tiket-berdua.html', '.bintang-demo-frame': 'assets/peta-bintang.html', '.polaroid-demo-frame': 'assets/polaroid-kita.html', '.kabar-demo-frame': 'assets/kabar-cinta.html', '.taman-demo-frame': 'assets/taman-kaca.html', '.mawar-demo-frame': 'assets/kelopak-mawar.html?v=2', '.ballroom-demo-frame': 'assets/ballroom-kristal.html?v=2' };
       function loadFrame(sel) { var f = document.querySelector(sel); if (f && !f.getAttribute('src')) { var u = f.getAttribute('data-src') || f.getAttribute('data-data-hatch-src') || FRAME_URLS[sel]; if (u) f.src = u; } }
       function openFrameDialog(dlg, sel, urlOverride) {
         var f = document.querySelector(sel);
@@ -2173,9 +2173,9 @@
       var PV = {
         gold: { name: 'Elegan Gold', frame: 'assets/elegan-gold.html?v=5', now: 'Rp49.000', was: 'Rp99.000' },
         rustic: { name: 'Rustic Scrapbook', frame: 'assets/rustic-scrapbook.html?v=4', now: 'Rp49.000', was: 'Rp99.000' },
-        modern: { name: 'Minimalis Modern', frame: 'assets/minimal-modern.html?v=7', now: 'Rp49.000', was: 'Rp99.000' },
-        sage: { name: 'Floral Sage', frame: 'assets/floral-sage.html?v=4', now: 'Rp49.000', was: 'Rp99.000' },
-        paper: { name: 'Surat Cinta', frame: 'assets/paper-promise.html?v=2', now: 'Rp49.000', was: 'Rp149.000' },
+        modern: { name: 'Minimalis Modern', frame: 'assets/minimal-modern.html?v=8', now: 'Rp49.000', was: 'Rp99.000' },
+        sage: { name: 'Floral Sage', frame: 'assets/floral-sage.html?v=5', now: 'Rp49.000', was: 'Rp99.000' },
+        paper: { name: 'Surat Cinta', frame: 'assets/paper-promise.html?v=3', now: 'Rp49.000', was: 'Rp149.000' },
         heritage: { name: 'Heritage', img: 'assets/heritage.jpg', alt: 'Pratinjau besar tema Heritage', now: 'Rp49.000', was: 'Rp149.000' },
         bali: { name: 'Etnik Pusaka', frame: 'assets/etnik-bali.html', now: 'Rp49.000', was: 'Rp149.000' },
         senja: { name: 'Sinema Senja', frame: 'assets/sinema-senja.html?v=5', now: 'Rp49.000', was: 'Rp149.000' },
@@ -2189,8 +2189,8 @@
         polaroid: { name: 'Polaroid Kita', frame: 'assets/polaroid-kita.html', now: 'Rp49.000', was: 'Rp149.000' },
         kabar: { name: 'Kabar Cinta', frame: 'assets/kabar-cinta.html', now: 'Rp49.000', was: 'Rp149.000' },
         taman: { name: 'Taman Kaca', frame: 'assets/taman-kaca.html', now: 'Rp49.000', was: 'Rp149.000' },
-        mawar: { name: 'Kelopak Mawar', frame: 'assets/kelopak-mawar.html', now: 'Rp49.000', was: 'Rp149.000' },
-        ballroom: { name: 'Ballroom Kristal', frame: 'assets/ballroom-kristal.html', now: 'Rp49.000', was: 'Rp149.000' }
+        mawar: { name: 'Kelopak Mawar', frame: 'assets/kelopak-mawar.html?v=2', now: 'Rp49.000', was: 'Rp149.000' },
+        ballroom: { name: 'Ballroom Kristal', frame: 'assets/ballroom-kristal.html?v=2', now: 'Rp49.000', was: 'Rp149.000' }
       };
       document.querySelectorAll('.pv-btn').forEach(function (b) {
         b.addEventListener('click', function () {
