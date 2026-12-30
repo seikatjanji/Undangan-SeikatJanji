@@ -142,6 +142,28 @@ body.mekar .cb-kanan-bawah{transform:scale(1) rotate(0deg) scaleX(-1);transition
 .kartu p{font-size:.9rem;line-height:1.7;color:var(--tinta-lembut)}
 .kartu .btn{margin-top:16px}
 
+/* video prewedding */
+.vwrap{position:relative;max-width:380px;margin:22px auto 0;border-radius:24px;overflow:hidden;
+  border:2px solid var(--emas);box-shadow:0 18px 40px rgba(91,53,66,.28);background:#3d2a22}
+.vwrap video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.vplay{position:absolute;inset:0;width:100%;border:0;cursor:pointer;font-family:inherit;
+  background:linear-gradient(180deg,rgba(61,42,34,.14),transparent 40%,rgba(61,42,34,.58));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  color:#fdf3e3;font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.vplay .ring{width:76px;height:76px;border-radius:50%;border:2px solid rgba(201,163,92,.95);
+  background:rgba(61,42,34,.45);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 10px rgba(125,155,118,.22);
+  animation:vdenyut 1.8s ease-in-out infinite}
+.vplay svg{width:26px;height:26px;margin-left:4px}
+@keyframes vdenyut{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.vcap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;
+  padding:7px 16px;border-radius:999px;border:1px solid rgba(201,163,92,.7);
+  background:rgba(61,42,34,.5);color:#fdf3e3;font-weight:800;font-size:.75rem;letter-spacing:.1em;pointer-events:none}
+
+/* foto bab kisah */
+.bab img{display:block;width:100%;height:210px;object-fit:cover;border-radius:14px;
+  border:1px solid #e6cf9e;box-shadow:0 8px 18px rgba(125,155,118,.25);margin-bottom:16px}
+
 /* galeri */
 .galeri{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .galeri img{width:100%;height:210px;object-fit:cover;border-radius:18px;border:4px solid #fff;
@@ -297,7 +319,7 @@ body.terbuka #musikBtn{display:flex}
       <div class="kartu">
         <div class="ikon-lingkaran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14.5" r="5.2"/><circle cx="15" cy="14.5" r="5.2"/><path d="M12 3.2 14 6l-2 2.6L10 6Z"/><path d="M10 6h4"/></svg></div>
         <h3>Akad Nikah</h3>
-        <p class="tgl baris-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M12 17.6s-2.3-1.5-2.3-3A1.35 1.35 0 0 1 12 13.4a1.35 1.35 0 0 1 2.3 1.2c0 1.5-2.3 3-2.3 3Z"/></svg><span class="ev-date">Sabtu, 12 Juni 2027</span></p>
+        <p class="tgl baris-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M12 17.6s-2.3-1.5-2.3-3A1.35 1.35 0 0 1 12 13.4a1.35 1.35 0 0 1 2.3 1.2c0 1.5-2.3 3-2.3 3Z"/></svg><span>Sabtu, 12 Juni 2027</span></p>
         <p class="baris-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg><span class="jam">Pukul 08.00 WIB – Selesai</span></p>
         <p class="baris-ikon" style="margin-top:12px;align-items:flex-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.4"/></svg><span><b>Gedung Serbaguna Melati</b><br>Jl. Kenanga No. 12, Pontianak</span></p>
         <a class="btn btn-kecil" href="https://maps.google.com/?q=Pontianak" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.4"/></svg>Lihat Lokasi</a>
@@ -305,7 +327,7 @@ body.terbuka #musikBtn{display:flex}
       <div class="kartu">
         <div class="ikon-lingkaran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h5l-.7 6a1.9 1.9 0 0 1-3.6 0Z"/><path d="M8.5 11.5V19M6 20.5h5"/><path d="M13.5 3.5h5l-.7 6a1.9 1.9 0 0 1-3.6 0Z"/><path d="M16 11.5V19M13.5 20.5h5"/><path d="M12 6.5c.8-1.2 2-1.6 3.2-1.4-.2 1.2-1 2.2-2.2 2.5"/></svg></div>
         <h3>Resepsi</h3>
-        <p class="tgl baris-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M12 17.6s-2.3-1.5-2.3-3A1.35 1.35 0 0 1 12 13.4a1.35 1.35 0 0 1 2.3 1.2c0 1.5-2.3 3-2.3 3Z"/></svg><span class="ev-date">Sabtu, 12 Juni 2027</span></p>
+        <p class="tgl baris-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M12 17.6s-2.3-1.5-2.3-3A1.35 1.35 0 0 1 12 13.4a1.35 1.35 0 0 1 2.3 1.2c0 1.5-2.3 3-2.3 3Z"/></svg><span>Sabtu, 12 Juni 2027</span></p>
         <p class="baris-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg><span class="jam">Pukul 11.00 – 14.00 WIB</span></p>
         <p class="baris-ikon" style="margin-top:12px;align-items:flex-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.4"/></svg><span><b>Gedung Serbaguna Melati</b><br>Jl. Kenanga No. 12, Pontianak</span></p>
         <a class="btn btn-kecil" href="https://maps.google.com/?q=Pontianak" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.4"/></svg>Lihat Lokasi</a>
@@ -324,12 +346,38 @@ body.terbuka #musikBtn{display:flex}
       <p class="kicker">Kisah Cinta</p>
       <h2>Berawal dari Sapa</h2>
       <div class="pembatas" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-6"/><path d="M12 14c-2.8.2-4.6-1.3-5.2-4C9.6 9.8 11.4 11.2 12 14Z"/><path d="M12 14c2.8.2 4.6-1.3 5.2-4C14.4 9.8 12.6 11.2 12 14Z"/><circle cx="12" cy="6.4" r="2.2"/><path d="M12 2.6v1.6M8.4 4.2l1.2 1.2M15.6 4.2l-1.2 1.2"/></svg><span></span></div>
-      <div class="bab"><p class="thn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 10 5.5 19 5c.5 9-5 14-13 14"/><path d="M5 19c2.5-5 6-8.5 10.5-10.5"/></svg><span>Bab 1 · 2022</span></p><h3>Pertemuan Pertama</h3>
+      <div class="bab"><img src="https://seikatjanji.my.id/generator/assets/modern/mawar/pasangan-candid.webp" alt="Rizky dan Ayu tertawa bersama" loading="lazy"><p class="thn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 10 5.5 19 5c.5 9-5 14-13 14"/><path d="M5 19c2.5-5 6-8.5 10.5-10.5"/></svg><span>Bab 1 · 2022</span></p><h3>Pertemuan Pertama</h3>
         <p>Di sebuah kedai kopi kecil, Rizky salah mengambil pesanan Ayu. Dari segelas kopi yang tertukar, obrolan mengalir sampai kedai hampir tutup.</p></div>
-      <div class="bab"><p class="thn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 10 5.5 19 5c.5 9-5 14-13 14"/><path d="M5 19c2.5-5 6-8.5 10.5-10.5"/></svg><span>Bab 2 · 2024</span></p><h3>Semakin Dekat</h3>
+      <div class="bab"><img src="https://seikatjanji.my.id/generator/assets/modern/mawar/pasangan-hero.webp" alt="Rizky dan Ayu berpelukan di taman mawar" loading="lazy"><p class="thn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 10 5.5 19 5c.5 9-5 14-13 14"/><path d="M5 19c2.5-5 6-8.5 10.5-10.5"/></svg><span>Bab 2 · 2024</span></p><h3>Semakin Dekat</h3>
         <p>Dua tahun saling menyemangati dalam suka dan duka, kami sadar: pulang ternyaman adalah satu sama lain.</p></div>
-      <div class="bab"><p class="thn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 10 5.5 19 5c.5 9-5 14-13 14"/><path d="M5 19c2.5-5 6-8.5 10.5-10.5"/></svg><span>Bab 3 · 2026</span></p><h3>Lamaran</h3>
+      <div class="bab"><img src="https://seikatjanji.my.id/generator/assets/modern/mawar/cincin-detail.webp" alt="Cincin lamaran di atas kelopak mawar putih" loading="lazy"><p class="thn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 10 5.5 19 5c.5 9-5 14-13 14"/><path d="M5 19c2.5-5 6-8.5 10.5-10.5"/></svg><span>Bab 3 · 2026</span></p><h3>Lamaran</h3>
         <p>Di hadapan kedua keluarga, Rizky meminang Ayu dengan cincin sederhana dan janji yang tidak sederhana: sehidup semati.</p></div>
+    </div>
+  </section>
+  <div class="sambungan" aria-hidden="true"><div class="orn"><span class="garis"></span><span class="pusat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-6"/><path d="M12 14c-2.8.2-4.6-1.3-5.2-4C9.6 9.8 11.4 11.2 12 14Z"/><path d="M12 14c2.8.2 4.6-1.3 5.2-4C14.4 9.8 12.6 11.2 12 14Z"/><circle cx="12" cy="6.4" r="2.2"/><path d="M12 2.6v1.6M8.4 4.2l1.2 1.2M15.6 4.2l-1.2 1.2"/></svg></span><span class="garis"></span></div></div>
+
+
+  <!-- VIDEO -->
+  <section class="seksi">
+    <img loading="lazy" decoding="async" class="bunga b-kiri-atas" src="https://seikatjanji.my.id/generator/assets/modern/mawar/bunga-besar-ringan.webp" alt="" aria-hidden="true">
+    <img loading="lazy" decoding="async" class="bunga b-kanan-bawah" src="https://seikatjanji.my.id/generator/assets/modern/mawar/bunga-besar-ringan.webp" alt="" aria-hidden="true">
+    <div class="isi">
+      <div class="ikon-lingkaran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M10.5 9.5v5l4.5-2.5Z"/></svg></div>
+      <p class="kicker">Video</p>
+      <h2>Video Prewedding</h2>
+      <div class="pembatas" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-6"/><path d="M12 14c-2.8.2-4.6-1.3-5.2-4C9.6 9.8 11.4 11.2 12 14Z"/><path d="M12 14c2.8.2 4.6-1.3 5.2-4C14.4 9.8 12.6 11.2 12 14Z"/><circle cx="12" cy="6.4" r="2.2"/><path d="M12 2.6v1.6M8.4 4.2l1.2 1.2M15.6 4.2l-1.2 1.2"/></svg><span></span></div>
+      <p class="pembuka">Sepotong kisah kami sebelum hari bahagia tiba.</p>
+      <div class="vwrap">
+        <video id="prewedVideo" poster="https://seikatjanji.my.id/generator/assets/modern/mawar/pasangan-hero.webp" preload="none" playsinline>
+          <source src="https://seikatjanji.my.id/generator/assets/modern/mawar/video-prewedding.mp4" type="video/mp4">
+          <source src="https://seikatjanji.my.id/generator/assets/modern/mawar/video-prewedding.webm" type="video/webm">
+        </video>
+        <button class="vplay" id="videoPlay" type="button" aria-label="Putar video prewedding">
+          <span class="ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          Putar Video
+        </button>
+        <div class="vcap" id="videoCap">Rizky &amp; Ayu — Prewedding</div>
+      </div>
     </div>
   </section>
   <div class="sambungan" aria-hidden="true"><div class="orn"><span class="garis"></span><span class="pusat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-6"/><path d="M12 14c-2.8.2-4.6-1.3-5.2-4C9.6 9.8 11.4 11.2 12 14Z"/><path d="M12 14c2.8.2 4.6-1.3 5.2-4C14.4 9.8 12.6 11.2 12 14Z"/><circle cx="12" cy="6.4" r="2.2"/><path d="M12 2.6v1.6M8.4 4.2l1.2 1.2M15.6 4.2l-1.2 1.2"/></svg></span><span class="garis"></span></div></div>
@@ -366,16 +414,16 @@ body.terbuka #musikBtn{display:flex}
       <h2>Amplop Digital</h2>
       <div class="pembatas" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-6"/><path d="M12 14c-2.8.2-4.6-1.3-5.2-4C9.6 9.8 11.4 11.2 12 14Z"/><path d="M12 14c2.8.2 4.6-1.3 5.2-4C14.4 9.8 12.6 11.2 12 14Z"/><circle cx="12" cy="6.4" r="2.2"/><path d="M12 2.6v1.6M8.4 4.2l1.2 1.2M15.6 4.2l-1.2 1.2"/></svg><span></span></div>
       <p class="pembuka">Doa restu Bapak/Ibu/Saudara/i adalah hadiah terindah. Namun apabila berkenan memberikan tanda kasih, kami sediakan dengan penuh terima kasih.</p>
-      <div class="kartu kartu-bank">
+      <div class="kartu">
         <div class="ikon-lingkaran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/><path d="M12 16.8s-1.9-1.2-1.9-2.4A1.1 1.1 0 0 1 12 13.5a1.1 1.1 0 0 1 1.9.9c0 1.2-1.9 2.4-1.9 2.4Z"/></svg></div>
-        <h3 class="bname">Bank BCA</h3>
+        <h3>Bank BCA</h3>
         <p class="rekening norek">1234 5678 90</p>
         <p class="an">a.n. Rizky Pratama</p>
         <button class="btn btn-kecil btnSalin" type="button" data-salin="1234567890">Salin Nomor</button>
       </div>
-      <div class="kartu kartu-bank">
+      <div class="kartu">
         <div class="ikon-lingkaran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/><path d="M12 16.8s-1.9-1.2-1.9-2.4A1.1 1.1 0 0 1 12 13.5a1.1 1.1 0 0 1 1.9.9c0 1.2-1.9 2.4-1.9 2.4Z"/></svg></div>
-        <h3 class="bname">Bank Mandiri</h3>
+        <h3>Bank Mandiri</h3>
         <p class="rekening norek">1370 0088 1127</p>
         <p class="an">a.n. Ayu Lestari</p>
         <button class="btn btn-kecil btnSalin" type="button" data-salin="137000881127">Salin Nomor</button>
@@ -437,7 +485,7 @@ body.terbuka #musikBtn{display:flex}
 </main>
 
 <button id="musikBtn" type="button" aria-label="Putar atau hentikan musik">🎵</button>
-<audio id="bgm" src="https://seikatjanji.my.id/generator/assets/modern/mawar/musik-latar.mp3" loop preload="none"></audio><script>if(location.search.indexOf('mini=1')===-1){var _b=document.getElementById('bgm');_b.preload='auto';_b.load();}</script>
+<audio id="bgm" src="https://seikatjanji.my.id/generator/assets/modern/mawar/musik-latar.mp3" loop preload="none"></audio>
 
 <script>
 (function(){
@@ -453,21 +501,16 @@ body.terbuka #musikBtn{display:flex}
   // Musik
   var bgm = document.getElementById('bgm');
   var musikBtn = document.getElementById('musikBtn');
-  // Lagu unggahan pengguna dari Generator (#kbAudio) selalu didahulukan
-  var kbAudio = document.getElementById('kbAudio');
-  if(kbAudio && bgm){ bgm.pause(); bgm.removeAttribute('autoplay'); }
-  var aktif = kbAudio || bgm;
   function putarMusik(){
+    var kbAudio = document.getElementById('kbAudio'); if(kbAudio && bgm){ bgm.pause(); }
+    var aktif = kbAudio || bgm;
     var p = aktif.play();
     if(p) p.then(function(){ musikBtn.classList.add('muter'); musikBtn.textContent='🎵'; })
            .catch(function(){ musikBtn.classList.remove('muter'); });
   }
   musikBtn.addEventListener('click', function(){
-    if(aktif.paused){ putarMusik(); }
-    else { aktif.pause(); musikBtn.classList.remove('muter'); musikBtn.textContent='🔇'; }
-  });
-  window.addEventListener('message', function(e){
-    if(e.data === 'kb-stop-music'){ aktif.pause(); musikBtn.classList.remove('muter'); }
+    if((document.getElementById('kbAudio')||bgm).paused){ putarMusik(); }
+    else { (document.getElementById('kbAudio')||bgm).pause(); musikBtn.classList.remove('muter'); musikBtn.textContent='🔇'; }
   });
 
   // Buka undangan: musik sejak klik + ledakan kelopak mawar berterbangan
@@ -504,7 +547,7 @@ body.terbuka #musikBtn{display:flex}
   document.querySelectorAll('.sambungan').forEach(function(s){ ioSambungan.observe(s); });
 
   // Countdown ke 12 Juni 2027 08.00 WIB
-  var target = new Date((new URLSearchParams(location.search).get('t')||'2027-06-12')+'T08:00:00+07:00').getTime();
+  var target = new Date('2027-06-12T08:00:00+07:00').getTime();
   function pad(n){ return String(n).padStart(2,'0'); }
   function hitung(){
     var sisa = Math.max(0, target - Date.now());
@@ -514,6 +557,34 @@ body.terbuka #musikBtn{display:flex}
     document.getElementById('hDetik').textContent = pad(Math.floor(sisa/1000)%60);
   }
   hitung(); setInterval(hitung, 1000);
+
+  // Video prewedding: musik latar jeda selama video jalan, lanjut saat pause/selesai
+  var vid = document.getElementById('prewedVideo');
+  var vplay = document.getElementById('videoPlay');
+  var vcap = document.getElementById('videoCap');
+  var bgmJalan = false;
+  vplay.addEventListener('click', function(){
+    vplay.style.display = 'none';
+    vcap.style.display = 'none';
+    vid.controls = true;
+    var p = vid.play();
+    if(p) p.catch(function(){});
+  });
+  vid.addEventListener('play', function(){
+    bgmJalan = !bgm.paused;
+    if(bgmJalan){ bgm.pause(); musikBtn.classList.remove('muter'); musikBtn.textContent = '🔇'; }
+  });
+  function lanjutMusik(){
+    if(bgmJalan){ bgmJalan = false; putarMusik(); }
+  }
+  vid.addEventListener('pause', lanjutMusik);
+  vid.addEventListener('ended', function(){
+    lanjutMusik();
+    vid.controls = false;
+    vid.currentTime = 0;
+    vplay.style.display = '';
+    vcap.style.display = '';
+  });
 
   // Salin rekening
   document.querySelectorAll('.btnSalin').forEach(function(btn){ btn.addEventListener('click', function(){
@@ -536,10 +607,10 @@ body.terbuka #musikBtn{display:flex}
     var teks = document.getElementById('ms').value.trim();
     if(!nama || !teks) return;
     var div = document.createElement('div');
-    div.className = 'w';
     var b = document.createElement('b'); b.textContent = nama;
     var sm = document.createElement('small'); sm.textContent = hadir;
     var p = document.createElement('p'); p.textContent = teks;
+    div.className = 'w';
     div.append(b, document.createTextNode(' · '), sm, p);
     var daftar = document.getElementById('wishes');
     daftar.prepend(div);
