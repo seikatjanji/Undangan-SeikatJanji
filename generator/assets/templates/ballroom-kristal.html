@@ -188,6 +188,15 @@ body.terbuka .hero-isi>*:nth-child(5){transition-delay:.72s}
 .hero-tetap>img,#cover .hero{will-change:transform;transform:translateZ(0)}
 /* petunjuk gulir berhenti saat hero di luar layar */
 .hero-tetap:not(.aktif) .gulir-hint span{animation-play-state:paused}
+/* === V6 foto kisah + video prewedding === */
+.bab img{display:block;width:100%;height:210px;object-fit:cover;border-radius:16px;border:1px solid rgba(216,179,106,.55);margin-bottom:16px}
+.vwrap{position:relative;max-width:380px;margin:18px auto 4px;border-radius:24px;overflow:hidden;border:2px solid rgba(216,179,106,.8);outline:1px solid rgba(216,179,106,.35);outline-offset:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);background:var(--navy)}
+.vwrap video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.vplay{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(4,9,28,.18),transparent 40%,rgba(4,9,28,.62));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--emas2);font:800 12.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.vplay .ring{width:76px;height:76px;border-radius:50%;border:2px solid rgba(243,226,184,.9);background:rgba(7,18,46,.5);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 10px rgba(216,179,106,.16);animation:vdenyut 1.8s ease-in-out infinite}
+.vplay svg{width:26px;height:26px;margin-left:4px}
+@keyframes vdenyut{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.vcap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:7px 16px;border-radius:999px;border:1px solid rgba(216,179,106,.65);background:rgba(7,18,46,.55);color:var(--emas2);font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;pointer-events:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="chand" viewBox="0 0 120 170">
@@ -215,7 +224,7 @@ body.terbuka .hero-isi>*:nth-child(5){transition-delay:.72s}
 </defs></svg>
 
 <div id="cover">
-<img class="hero" src="assets/modern/ballroom/pasangan-hero.webp" alt="Pasangan pengantin di ballroom kristal" fetchpriority="high">
+<img class="hero" src="assets/modern/ballroom/pasangan-hero.webp" alt="Fajar dan Kirana di ballroom kristal" fetchpriority="high">
 <div class="grad"></div>
 <div class="cover-atas naik">THE WEDDING OF</div>
 <div class="cover-isi">
@@ -230,7 +239,7 @@ body.terbuka .hero-isi>*:nth-child(5){transition-delay:.72s}
 <button id="btnMusik" aria-label="Musik">♪</button>
 <main id="isiUtama">
 <section class="hero-tetap" id="heroTetap">
-<img src="assets/modern/ballroom/pasangan-hero.webp" alt="Pasangan pengantin di ballroom kristal" fetchpriority="high">
+<img src="assets/modern/ballroom/pasangan-hero.webp" alt="Fajar dan Kirana di ballroom kristal" fetchpriority="high">
 <div class="hgrad"></div>
 <div class="hero-isi">
 <div class="hkick">THE WEDDING OF</div>
@@ -251,13 +260,13 @@ body.terbuka .hero-isi>*:nth-child(5){transition-delay:.72s}
 <section class="seksi"><svg class="samping kiri"><use href="#chand"/></svg><svg class="samping kanan"><use href="#chand"/></svg><div class="isi">
 <div class="kicker pop">Mempelai</div><h2 class="judul pop">Dua Hati, Satu Janji</h2><div class="orn pop">✦</div>
 <span class="label pop">MEMPELAI PRIA</span>
-<img class="foto-arch pop" src="assets/modern/ballroom/mempelai-pria.webp" alt="Mempelai pria" loading="lazy" decoding="async">
+<img class="foto-arch pop" src="assets/modern/ballroom/mempelai-pria.webp" alt="Fajar Ramadhan" loading="lazy" decoding="async">
 <h3 class="nama pop">Fajar Ramadhan, S.T.</h3>
 <p class="pop">Putra dari pasangan<br><b style="color:#fff">Bapak H. Bambang Sutrisno</b><br>&amp; <b style="color:#fff">Ibu Hj. Ratna Wijaya</b></p>
 <a class="ig pop" href="https://instagram.com/fajar.demo" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@fajar.demo</a>
 <div class="orn pop" style="font-family:'Playfair Display',serif;font-size:34px;font-style:italic">&amp;</div>
 <span class="label pop">MEMPELAI WANITA</span>
-<img class="foto-arch pop" src="assets/modern/ballroom/mempelai-wanita.webp" alt="Mempelai wanita" loading="lazy" decoding="async">
+<img class="foto-arch pop" src="assets/modern/ballroom/mempelai-wanita.webp" alt="Kirana Ayu Lestari" loading="lazy" decoding="async">
 <h3 class="nama pop">Kirana Ayu Lestari, S.E.</h3>
 <p class="pop">Putri dari pasangan<br><b style="color:#fff">Bapak Drs. Agus Prasetyo</b><br>&amp; <b style="color:#fff">Ibu Dra. Maya Kusuma</b></p>
 <a class="ig pop" href="https://instagram.com/kirana.demo" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@kirana.demo</a>
@@ -287,19 +296,27 @@ body.terbuka .hero-isi>*:nth-child(5){transition-delay:.72s}
 <div class="ikon pop"><svg><use href="#i-buku"/></svg></div>
 <div class="kicker pop">Kisah Cinta</div><h2 class="judul pop">Perjalanan Kami</h2><div class="orn pop">✦</div>
 <div class="tumpuk">
-<div class="kartu bab pop"><span class="thn">2021 · PERTEMUAN</span><h3>Di Bawah Lampu Kristal</h3><p>Pertama bertemu di acara kantor, Fajar memberanikan diri menyapa Kirana yang sedang memotret lampu kristal. Obrolan singkat itu ternyata awal dari segalanya.</p></div>
-<div class="kartu bab pop"><span class="thn">2024 · LAMARAN</span><h3>Janji di Malam Berbintang</h3><p>Di bawah langit malam Pontianak, Fajar melamar Kirana di hadapan keluarga. Dengan air mata bahagia, Kirana mengangguk.</p></div>
-<div class="kartu bab pop"><span class="thn">2027 · PERNIKAHAN</span><h3>Menuju Pelaminan</h3><p>Kini kami siap melangkah ke babak baru, merayakan janji suci di ballroom impian bersama orang-orang tercinta.</p></div>
+<div class="kartu bab pop"><img src="assets/modern/ballroom/mempelai-pria.webp" alt="Fajar di ballroom kristal" loading="lazy" decoding="async" style="object-position:50% 16%"><span class="thn">2021 · PERTEMUAN</span><h3>Di Bawah Lampu Kristal</h3><p>Pertama bertemu di acara kantor, Fajar memberanikan diri menyapa Kirana yang sedang memotret lampu kristal. Obrolan singkat itu ternyata awal dari segalanya.</p></div>
+<div class="kartu bab pop"><img src="assets/modern/ballroom/cincin.webp" alt="Cincin lamaran Fajar dan Kirana" loading="lazy" decoding="async"><span class="thn">2024 · LAMARAN</span><h3>Janji di Malam Berbintang</h3><p>Di bawah langit malam Pontianak, Fajar melamar Kirana di hadapan keluarga. Dengan air mata bahagia, Kirana mengangguk.</p></div>
+<div class="kartu bab pop"><img src="assets/modern/ballroom/pasangan-dansa.webp" alt="Fajar dan Kirana berdansa di ballroom kristal" loading="lazy" decoding="async" style="object-position:50% 20%"><span class="thn">2027 · PERNIKAHAN</span><h3>Menuju Pelaminan</h3><p>Kini kami siap melangkah ke babak baru, merayakan janji suci di ballroom impian bersama orang-orang tercinta.</p></div>
 </div></div></section>
+<div class="sambungan"><span class="titik">✦</span></div>
+<section class="seksi"><svg class="samping kiri"><use href="#chand"/></svg><svg class="samping kanan"><use href="#chand"/></svg><div class="isi">
+<div class="ikon pop"><svg><use href="#i-kamera"/></svg></div>
+<div class="kicker pop">Video</div><h2 class="judul pop">Video Prewedding</h2><div class="orn pop">✦</div>
+<div class="vwrap pop"><video id="prewedVideo" poster="assets/modern/ballroom/pasangan-hero.webp" preload="none" playsinline><source src="assets/modern/ballroom/video-prewedding.mp4" type="video/mp4"><source src="assets/modern/ballroom/video-prewedding.webm" type="video/webm"></video>
+<button class="vplay" id="videoPlay" aria-label="Putar video prewedding"><span class="ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Putar Video</button>
+<div class="vcap">Fajar &amp; Kirana — Prewedding</div></div>
+</div></section>
 <div class="sambungan"><span class="titik">✦</span></div>
 <section class="seksi"><svg class="samping kiri"><use href="#chand"/></svg><svg class="samping kanan"><use href="#chand"/></svg><div class="isi">
 <div class="ikon pop"><svg><use href="#i-kamera"/></svg></div>
 <div class="kicker pop">Galeri</div><h2 class="judul pop">Momen Kami</h2><div class="orn pop">✦</div>
 <div class="galeri">
 <img class="lebar pop" src="assets/modern/ballroom/pasangan-dansa.webp" alt="Dansa pertama" loading="lazy" decoding="async">
-<img class="pop" src="assets/modern/ballroom/pasangan-hero.webp" alt="Pasangan pengantin" loading="lazy" decoding="async">
-<img class="pop" src="assets/modern/ballroom/mempelai-wanita.webp" alt="Mempelai wanita" loading="lazy" decoding="async">
-<img class="pop" src="assets/modern/ballroom/mempelai-pria.webp" alt="Mempelai pria" loading="lazy" decoding="async">
+<img class="pop" src="assets/modern/ballroom/pasangan-hero.webp" alt="Fajar dan Kirana" loading="lazy" decoding="async">
+<img class="pop" src="assets/modern/ballroom/mempelai-wanita.webp" alt="Kirana" loading="lazy" decoding="async">
+<img class="pop" src="assets/modern/ballroom/mempelai-pria.webp" alt="Fajar" loading="lazy" decoding="async">
 <img class="pop" src="assets/modern/ballroom/pasangan-dansa.webp" alt="Dansa" loading="lazy" decoding="async">
 </div></div></section>
 <div class="sambungan"><span class="titik">✦</span></div>
@@ -324,7 +341,7 @@ body.terbuka .hero-isi>*:nth-child(5){transition-delay:.72s}
 <p class="pop">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
 <form id="f" class="pop">
 <input id="nm" placeholder="Nama Anda" required>
-<select id="fHadir"><option>Hadir, Insya Allah</option><option>Masih Ragu</option><option>Berhalangan Hadir</option></select>
+<div class="tg" style="display:flex;gap:10px"><button type="button" class="btn act" style="flex:1;justify-content:center">Hadir</button><button type="button" class="btn" style="flex:1;justify-content:center">Tidak Hadir</button></div>
 <textarea id="ms" rows="3" placeholder="Tulis ucapan &amp; doa untuk mempelai"></textarea>
 <button class="btn btn-emas" type="submit" style="margin-top:16px;width:100%;justify-content:center">Kirim Ucapan</button>
 </form>
@@ -336,7 +353,7 @@ body.terbuka .hero-isi>*:nth-child(5){transition-delay:.72s}
 <div class="sambungan"><span class="titik">✦</span></div>
 <section class="seksi"><svg class="samping kiri"><use href="#chand"/></svg><svg class="samping kanan"><use href="#chand"/></svg><div class="isi">
 <div class="kicker pop">Terima Kasih</div><h2 class="judul pop">Sampai Jumpa<br>di Hari Bahagia</h2><div class="orn pop">✦</div>
-<img class="foto-arch pop" src="assets/modern/ballroom/pasangan-dansa.webp" alt="Pasangan pengantin berdansa" loading="lazy" decoding="async">
+<img class="foto-arch pop" src="assets/modern/ballroom/pasangan-dansa.webp" alt="Fajar dan Kirana berdansa" loading="lazy" decoding="async">
 <p class="pop">Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
 <p class="pop" style="margin-top:16px">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
 <h3 class="nama-mewah nama-penutup pop">Fajar &amp; Kirana</h3>
@@ -392,6 +409,19 @@ document.querySelectorAll('.seksi').forEach(sec=>{
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('class','sudut '+pos);
   svg.innerHTML='<use href="#sudut"/>';sec.prepend(svg);});});
+/* video prewedding: musik latar jeda selama video jalan */
+const vid=document.getElementById('prewedVideo'),vplay=document.getElementById('videoPlay'),vcap=document.querySelector('.vcap');
+let musikJalanSebelumnya=false;
+vplay.addEventListener('click',()=>{
+ if(vid.ended)vid.currentTime=0;
+ vplay.style.display='none';vcap.style.display='none';vid.controls=true;vid.play().catch(()=>{});});
+vid.addEventListener('play',()=>{
+ musikJalanSebelumnya=!musik.paused;
+ if(musikJalanSebelumnya){musik.pause();btnMusik.textContent='✕';}});
+function lanjutkanMusik(){
+ if(musikJalanSebelumnya){musik.play().catch(()=>{});btnMusik.textContent='♪';musikJalanSebelumnya=false;}}
+vid.addEventListener('pause',lanjutkanMusik);
+vid.addEventListener('ended',()=>{lanjutkanMusik();vplay.style.display='flex';vcap.style.display='block';});
 /* lightbox galeri */
 const lb=document.getElementById('lightbox');
 document.querySelectorAll('.galeri img').forEach(img=>img.addEventListener('click',()=>{
@@ -456,11 +486,12 @@ document.querySelectorAll('.salin').forEach(b=>b.addEventListener('click',async(
  try{await navigator.clipboard.writeText(b.dataset.nomor);}catch(e){}
  const lama=b.textContent;b.textContent='✓ Tersalin';setTimeout(()=>b.textContent=lama,1600);}));
 /* RSVP dummy lokal */
+document.querySelectorAll('#f .tg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#f .tg button').forEach(x=>x.classList.remove('act'));b.classList.add('act')});
 document.getElementById('f').addEventListener('submit',e=>{
  e.preventDefault();
- const nama=nm.value.trim(),ucapan=ms.value.trim();if(!nama)return;
+ const nama=document.getElementById('nm').value.trim(),ucapan=document.getElementById('ms').value.trim();if(!nama)return;
  const div=document.createElement('div');div.className='kartu ucapan pop masuk';
- div.innerHTML='<b></b><p></p>';div.querySelector('b').textContent=nama+' · '+fHadir.value;
+ div.innerHTML='<b></b><p></p>';div.querySelector('b').textContent=nama+' · '+((document.querySelector('#f .tg .act')||{}).textContent||'Hadir');
  div.querySelector('p').textContent=ucapan||'Selamat menempuh hidup baru!';
- wishes.prepend(div);e.target.reset();});
+ document.getElementById('wishes').prepend(div);e.target.reset();});
 </script></body></html>
