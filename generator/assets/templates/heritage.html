@@ -103,23 +103,24 @@ textarea{border-radius:22px;min-height:88px}
 #lightbox img{max-width:94%;max-height:90%;border-radius:16px;border:2px solid #b8862e}
 .logo{width:185px;filter:drop-shadow(0 0 14px rgba(232,207,159,.45))}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pop{opacity:1;transform:none}}
-</style></head><body>
-<div id="cover"><img class="bg" src="assets/modern/heritage/pasangan-hero.webp" alt="Laras dan Arya"><div class="shade"></div><div id="glow"></div><div id="crack"></div><div class="door" id="doorL"></div><div class="door" id="doorR"></div><div id="dust"></div>
+</style><link rel="preload" as="image" href="assets/modern/heritage/pasangan-hero.webp" fetchpriority="high">
+</head><body>
+<div id="cover"><img class="bg" fetchpriority="high" decoding="async" src="assets/modern/heritage/pasangan-hero.webp" alt="Laras dan Arya"><div class="shade"></div><div id="glow"></div><div id="crack"></div><div class="door" id="doorL"></div><div class="door" id="doorR"></div><div id="dust"></div>
 <div class="ctext"><div class="kick">THE WEDDING OF</div><div class="names">Laras &amp;<br>Arya</div><div class="date">SABTU, 12 JUNI 2027</div>
 <div class="guest">Kepada Yth. Bapak/Ibu/Saudara/i<b id="guestName">Tamu Undangan</b></div>
 <button class="btn" id="openBtn">Buka Undangan</button></div></div>
 
-<section id="hero" class="sec"><img src="assets/modern/heritage/pasangan-hero.webp" alt=""><div class="shade"></div><div class="htext"><div class="kick" style="color:#e8cf9f">THE WEDDING OF</div><div class="names">Laras &amp;<br>Arya</div><div class="date" style="font-weight:800;letter-spacing:.18em">SABTU, 12 JUNI 2027</div></div><button class="scrollCue" id="scrollCue" aria-label="Geser ke bawah">Geser ke bawah<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></section>
+<section id="hero" class="sec"><img loading="lazy" decoding="async" src="assets/modern/heritage/pasangan-hero.webp" alt=""><div class="shade"></div><div class="htext"><div class="kick" style="color:#e8cf9f">THE WEDDING OF</div><div class="names">Laras &amp;<br>Arya</div><div class="date" style="font-weight:800;letter-spacing:.18em">SABTU, 12 JUNI 2027</div></div><button class="scrollCue" id="scrollCue" aria-label="Geser ke bawah">Geser ke bawah<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></section>
 
 <section class="sec"><div class="pop"><div class="kick">Assalamu'alaikum</div><div class="rule"></div>
 <p class="ayat">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."</p>
 <p style="margin-top:12px;font-weight:800;color:#7c5416">QS. Ar-Rum: 21</p></div></section>
 
 <section class="sec"><div class="pop"><div class="kick">Mempelai</div><h2>Dua Hati, Satu Kisah</h2><div class="rule"></div>
-<img class="mphoto" src="assets/modern/heritage/mempelai-wanita.webp" alt="Laras"><div class="mname">Laras Ayuningtyas</div>
+<img loading="lazy" decoding="async" class="mphoto" src="assets/modern/heritage/mempelai-wanita.webp" alt="Laras"><div class="mname">Laras Ayuningtyas</div>
 <p>Putri dari Bapak H. Bambang &amp; Ibu Hj. Ratna</p><a class="ig" href="#">◎ @laras.demo</a>
 <div class="names" style="font-size:64px;color:#b8862e;margin:18px 0">&amp;</div>
-<img class="mphoto" src="assets/modern/heritage/mempelai-pria.webp" alt="Arya"><div class="mname">Arya Pradana</div>
+<img loading="lazy" decoding="async" class="mphoto" src="assets/modern/heritage/mempelai-pria.webp" alt="Arya"><div class="mname">Arya Pradana</div>
 <p>Putra dari Bapak H. Sutrisno &amp; Ibu Hj. Wulan</p><a class="ig" href="#">◎ @arya.demo</a></div></section>
 
 <section class="sec dark"><div class="pop"><div class="kick">Menghitung Hari</div><h2>Menuju Hari Bahagia</h2>
@@ -135,9 +136,9 @@ textarea{border-radius:22px;min-height:88px}
 <a class="btn" href="https://maps.google.com/?q=Gedung+Heritage+Pontianak" target="_blank" rel="noopener">Lihat Lokasi</a></div></div></section>
 
 <section class="sec"><div class="pop"><div class="kick">Kisah Kami</div><h2>Sejak Pintu Itu Terbuka</h2><div class="rule"></div>
-<div class="card story"><img src="assets/modern/heritage/pintu-ukir.webp" alt="Pintu kayu berukir tempat pertama bertemu"><b style="color:#7c5416">2019 — Pertemuan</b><p>Di sebuah rumah tua peninggalan keluarga, Laras dan Arya pertama kali bertegur sapa di depan pintu kayu berukir.</p></div>
-<div class="card story"><img src="assets/modern/heritage/cincin-detail.webp" alt="Cincin lamaran Laras dan Arya"><b style="color:#7c5416">2023 — Lamaran</b><p>Di tempat yang sama, Arya melamar Laras di hadapan kedua keluarga besar.</p></div>
-<div class="card story"><img src="assets/modern/heritage/pasangan-hero.webp" alt="Laras dan Arya di depan pintu kayu berukir" style="height:300px;object-position:center 12%"><b style="color:#7c5416">2027 — Pernikahan</b><p>Kini pintu itu terbuka untuk babak baru: hidup bersama selamanya.</p></div></div></section>
+<div class="card story"><img loading="lazy" decoding="async" src="assets/modern/heritage/pintu-ukir.webp" alt="Pintu kayu berukir tempat pertama bertemu"><b style="color:#7c5416">2019 — Pertemuan</b><p>Di sebuah rumah tua peninggalan keluarga, Laras dan Arya pertama kali bertegur sapa di depan pintu kayu berukir.</p></div>
+<div class="card story"><img loading="lazy" decoding="async" src="assets/modern/heritage/cincin-detail.webp" alt="Cincin lamaran Laras dan Arya"><b style="color:#7c5416">2023 — Lamaran</b><p>Di tempat yang sama, Arya melamar Laras di hadapan kedua keluarga besar.</p></div>
+<div class="card story"><img loading="lazy" decoding="async" src="assets/modern/heritage/pasangan-hero.webp" alt="Laras dan Arya di depan pintu kayu berukir" style="height:300px;object-position:center 12%"><b style="color:#7c5416">2027 — Pernikahan</b><p>Kini pintu itu terbuka untuk babak baru: hidup bersama selamanya.</p></div></div></section>
 
 <section class="sec"><div class="pop"><div class="kick">Video</div><h2>Video Prewedding</h2><div class="rule"></div>
 <div class="vwrap"><video id="prewedVideo" poster="assets/modern/heritage/pasangan-hero.webp" preload="none" playsinline><source src="assets/modern/heritage/video-prewedding.mp4" type="video/mp4"><source src="assets/modern/heritage/video-prewedding.webm" type="video/webm"></video>
@@ -146,11 +147,11 @@ textarea{border-radius:22px;min-height:88px}
 
 <section class="sec dark"><div class="pop"><div class="kick">Galeri</div><h2>Momen Berharga</h2><div class="rule"></div>
 <div class="gal">
-<figure><img src="assets/modern/heritage/pasangan-hero.webp"><figcaption>Berdua</figcaption></figure>
-<figure><img src="assets/modern/heritage/mempelai-wanita.webp"><figcaption>Laras</figcaption></figure>
-<figure><img src="assets/modern/heritage/mempelai-pria.webp"><figcaption>Arya</figcaption></figure>
-<figure><img src="assets/modern/heritage/cincin-detail.webp"><figcaption>Cincin Kami</figcaption></figure>
-<figure><img src="assets/modern/heritage/pasangan-hero.webp"><figcaption>Janji Suci</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/modern/heritage/pasangan-hero.webp"><figcaption>Berdua</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/modern/heritage/mempelai-wanita.webp"><figcaption>Laras</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/modern/heritage/mempelai-pria.webp"><figcaption>Arya</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/modern/heritage/cincin-detail.webp"><figcaption>Cincin Kami</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/modern/heritage/pasangan-hero.webp"><figcaption>Janji Suci</figcaption></figure>
 </div></div></section>
 
 <section class="sec"><div class="pop"><div class="kick">Tanda Kasih</div><h2>Amplop Digital</h2><div class="rule"></div>
@@ -169,10 +170,10 @@ textarea{border-radius:22px;min-height:88px}
 <section class="sec dark" style="padding-bottom:34px"><div class="pop">
 <p>Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
 <div class="names" style="font-size:72px;color:#f3dc9f;margin:16px 0">Laras &amp; Arya</div>
-<img class="logo" src="assets/modern/heritage/kabarbahagia-logo.png" alt="SeikatJanji"></div></section>
+<img loading="lazy" decoding="async" class="logo" src="assets/modern/heritage/kabarbahagia-logo.png" alt="SeikatJanji"></div></section>
 
 <button id="musicBtn" aria-label="Musik">♪</button>
-<div id="lightbox"><img alt=""></div>
+<div id="lightbox"><img loading="lazy" decoding="async" alt=""></div>
 <script>
 const q=new URLSearchParams(location.search);if(q.get('to'))document.getElementById('guestName').textContent=q.get('to');
 const audio=new Audio('musik-latar.mp3');audio.loop=true;
