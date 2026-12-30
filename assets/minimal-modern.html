@@ -49,6 +49,21 @@ body.opened .hero .cover-c{animation:heroRise 1.05s cubic-bezier(.2,1.15,.35,1) 
 .dark .card{background:rgba(255,255,255,.04)}
 .ico{width:62px;height:62px;border:1.5px solid var(--goldmid);background:var(--ink);border-radius:50%;display:grid;place-content:center;margin:0 auto 18px;font-size:26px;color:var(--gold2)}
 .card h3{font-family:'Cormorant Garamond',serif;font-size:33px;font-weight:700;color:#171310;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.story{text-align:center}
+.story .bab{margin:26px 0}
+.story .ph{display:grid;gap:14px}
+.story .ph.duo{grid-template-columns:1fr 1fr}
+.story .ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:24px;border:1.5px solid rgba(216,188,138,.75);box-shadow:0 18px 38px rgba(0,0,0,.45)}
+.story .yr{margin-top:22px;letter-spacing:.34em;font-size:12.5px;font-weight:800;text-transform:uppercase;color:var(--gold2)}
+.story h3{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fdf8ec;margin:8px 0 10px}
+.story .dia{color:var(--gold2);font-size:13px;margin:6px 0 2px}
+.vwrap{position:relative;max-width:380px;margin:18px auto;border-radius:24px;overflow:hidden;border:2px solid var(--goldmid);box-shadow:0 20px 44px rgba(60,45,20,.28);background:var(--ink)}
+.vwrap video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.vplay{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(10,9,8,.14),transparent 40%,rgba(10,9,8,.55));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fdf8ec;font:800 12.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.vplay .ring{width:76px;height:76px;border-radius:50%;border:2px solid rgba(227,200,143,.92);background:rgba(20,18,16,.48);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 10px rgba(227,200,143,.14);animation:vPulse 1.8s ease-in-out infinite}
+@keyframes vPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.vplay svg{width:26px;height:26px;margin-left:4px}
+.vcap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:7px 16px;border-radius:999px;border:1.5px solid var(--goldmid);background:rgba(251,249,245,.96);color:#241c10;font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;pointer-events:none}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gal figure:first-child{grid-column:1/-1}.gal figure:first-child img{aspect-ratio:4/3}.gal figure{position:relative;overflow:hidden;border-radius:24px;cursor:pointer;border:1.5px solid rgba(216,188,138,.7)}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .gal figcaption{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(251,249,245,.97);color:#241c10;border:1.5px solid var(--goldmid);border-radius:999px;padding:8px 18px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
@@ -106,6 +121,26 @@ footer{padding:64px 26px;text-align:center;background:radial-gradient(120% 70% a
 <div class="card"><div class="ico">💍</div><h3>Akad Nikah</h3><p>Sabtu, 12 Juni 2027<br>08.00 – 10.00 WIB<br>Gedung Serbaguna Melati, Pontianak</p><br><a class="btn" target="_blank" href="https://maps.google.com/?q=Gedung+Serbaguna+Melati+Pontianak">Lihat Lokasi</a></div>
 <div class="card"><div class="ico">🥂</div><h3>Resepsi</h3><p>Sabtu, 12 Juni 2027<br>11.00 – 14.00 WIB<br>Gedung Serbaguna Melati, Pontianak</p><br><a class="btn" target="_blank" href="https://maps.google.com/?q=Gedung+Serbaguna+Melati+Pontianak">Lihat Lokasi</a></div></div></section>
 
+<section class="dark"><div class="inner pop"><div class="kicker">Kisah Kami</div><h2>Perjalanan Kami</h2><div class="rule"></div>
+<div class="story">
+<div class="bab"><div class="ph duo"><img src="https://seikatjanji.my.id/generator/assets/modern/minimalis/wanita-v3.webp" alt="Intan"><img src="https://seikatjanji.my.id/generator/assets/modern/minimalis/pria-v3.webp" alt="Yoga"></div>
+<div class="yr">2020</div><h3>Pertemuan</h3>
+<p>Berawal dari perkenalan sederhana di sebuah acara kampus, obrolan ringan kami ternyata berlanjut jauh lebih lama dari yang kami kira. Dari situlah dua orang asing mulai saling mengenal, dan perlahan menjadi tempat pulang satu sama lain.</p></div>
+<div class="dia">◆</div>
+<div class="bab"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/minimalis/candid-v3.webp" alt="Intan dan Yoga bertukar cincin"></div>
+<div class="yr">2025</div><h3>Lamaran</h3>
+<p>Setelah lima tahun saling menjaga dan menguatkan, Yoga memberanikan diri datang bersama keluarga untuk melamar Intan. Dengan restu kedua orang tua, cincin sederhana itu menjadi janji kami untuk melangkah ke jenjang yang lebih serius.</p></div>
+<div class="dia">◆</div>
+<div class="bab"><div class="ph"><img src="https://seikatjanji.my.id/generator/assets/modern/minimalis/hero-v3.webp" alt="Intan dan Yoga berdua"></div>
+<div class="yr">2027</div><h3>Pernikahan</h3>
+<p>Kini, dengan penuh syukur, kami bersiap mengikat janji suci di hadapan Allah dan orang-orang terkasih. Kehadiran serta doa restu Bapak/Ibu/Saudara/i akan menjadi bagian terindah dari awal perjalanan kami.</p></div>
+</div></div></section>
+
+<section><div class="pop"><div class="kicker">Video</div><h2>Video Prewedding</h2><div class="rule"></div>
+<div class="vwrap"><video id="prewedVideo" poster="https://seikatjanji.my.id/generator/assets/modern/minimalis/hero-v3.webp" preload="none" playsinline><source src="https://seikatjanji.my.id/generator/assets/modern/minimalis/video-prewedding.mp4" type="video/mp4"><source src="https://seikatjanji.my.id/generator/assets/modern/minimalis/video-prewedding.webm" type="video/webm"></video>
+<button class="vplay" id="videoPlay" aria-label="Putar video prewedding"><span class="ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Putar Video</button>
+<div class="vcap">Intan &amp; Yoga — Prewedding</div></div></div></section>
+
 <section class="dark"><div class="inner pop"><div class="kicker">Galeri</div><h2>Momen Kami</h2><div class="rule"></div>
 <div class="gal">
 <figure onclick="show(this)"><img src="https://seikatjanji.my.id/generator/assets/modern/minimalis/hero-v3.webp"><figcaption>Berdua</figcaption></figure>
@@ -148,6 +183,11 @@ top.append(b,bg,wh);bd.append(top,p);w.append(av,bd);
 const list=document.getElementById('wishes');list.prepend(w);
 document.getElementById('wishCount').textContent=list.children.length+' Ucapan';
 ms.value='';w.scrollIntoView({behavior:'smooth',block:'center'})}
+const vid=document.getElementById('prewedVideo'),vplay=document.getElementById('videoPlay'),mb=document.getElementById('music');let bgWasPlaying=false;
+vplay.onclick=()=>{vplay.style.display='none';vid.controls=true;vid.play().catch(()=>{})};
+vid.addEventListener('play',()=>{bgWasPlaying=!audio.paused;if(bgWasPlaying){audio.pause();mb.textContent='✕'}});
+const resumeBg=()=>{if(bgWasPlaying){audio.play().catch(()=>{});mb.textContent='♪';bgWasPlaying=false}};
+vid.addEventListener('pause',resumeBg);vid.addEventListener('ended',resumeBg);
 const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%4*70)+'ms';e.target.classList.add('in')}}),{threshold:.15});
 document.querySelectorAll('.pop').forEach(el=>io.observe(el));
 const target=new Date('2027-06-12T08:00:00+07:00');
