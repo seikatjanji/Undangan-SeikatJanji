@@ -188,6 +188,15 @@ body.terbuka .hero-isi>*:nth-child(5){transition-delay:.72s}
 .hero-tetap>img,#cover .hero{will-change:transform;transform:translateZ(0)}
 /* petunjuk gulir berhenti saat hero di luar layar */
 .hero-tetap:not(.aktif) .gulir-hint span{animation-play-state:paused}
+/* === V6 foto kisah + video prewedding === */
+.bab img{display:block;width:100%;height:210px;object-fit:cover;border-radius:16px;border:1px solid rgba(216,179,106,.55);margin-bottom:16px}
+.vwrap{position:relative;max-width:380px;margin:18px auto 4px;border-radius:24px;overflow:hidden;border:2px solid rgba(216,179,106,.8);outline:1px solid rgba(216,179,106,.35);outline-offset:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);background:var(--navy)}
+.vwrap video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.vplay{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(4,9,28,.18),transparent 40%,rgba(4,9,28,.62));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--emas2);font:800 12.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.vplay .ring{width:76px;height:76px;border-radius:50%;border:2px solid rgba(243,226,184,.9);background:rgba(7,18,46,.5);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 10px rgba(216,179,106,.16);animation:vdenyut 1.8s ease-in-out infinite}
+.vplay svg{width:26px;height:26px;margin-left:4px}
+@keyframes vdenyut{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.vcap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:7px 16px;border-radius:999px;border:1px solid rgba(216,179,106,.65);background:rgba(7,18,46,.55);color:var(--emas2);font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;pointer-events:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="chand" viewBox="0 0 120 170">
@@ -287,10 +296,18 @@ body.terbuka .hero-isi>*:nth-child(5){transition-delay:.72s}
 <div class="ikon pop"><svg><use href="#i-buku"/></svg></div>
 <div class="kicker pop">Kisah Cinta</div><h2 class="judul pop">Perjalanan Kami</h2><div class="orn pop">✦</div>
 <div class="tumpuk">
-<div class="kartu bab pop"><span class="thn">2021 · PERTEMUAN</span><h3>Di Bawah Lampu Kristal</h3><p>Pertama bertemu di acara kantor, Fajar memberanikan diri menyapa Kirana yang sedang memotret lampu kristal. Obrolan singkat itu ternyata awal dari segalanya.</p></div>
-<div class="kartu bab pop"><span class="thn">2024 · LAMARAN</span><h3>Janji di Malam Berbintang</h3><p>Di bawah langit malam Pontianak, Fajar melamar Kirana di hadapan keluarga. Dengan air mata bahagia, Kirana mengangguk.</p></div>
-<div class="kartu bab pop"><span class="thn">2027 · PERNIKAHAN</span><h3>Menuju Pelaminan</h3><p>Kini kami siap melangkah ke babak baru, merayakan janji suci di ballroom impian bersama orang-orang tercinta.</p></div>
+<div class="kartu bab pop"><img src="https://seikatjanji.my.id/generator/assets/modern/ballroom/mempelai-pria.webp" alt="Fajar di ballroom kristal" loading="lazy" decoding="async" style="object-position:50% 16%"><span class="thn">2021 · PERTEMUAN</span><h3>Di Bawah Lampu Kristal</h3><p>Pertama bertemu di acara kantor, Fajar memberanikan diri menyapa Kirana yang sedang memotret lampu kristal. Obrolan singkat itu ternyata awal dari segalanya.</p></div>
+<div class="kartu bab pop"><img src="https://seikatjanji.my.id/generator/assets/modern/ballroom/cincin.webp" alt="Cincin lamaran Fajar dan Kirana" loading="lazy" decoding="async"><span class="thn">2024 · LAMARAN</span><h3>Janji di Malam Berbintang</h3><p>Di bawah langit malam Pontianak, Fajar melamar Kirana di hadapan keluarga. Dengan air mata bahagia, Kirana mengangguk.</p></div>
+<div class="kartu bab pop"><img src="https://seikatjanji.my.id/generator/assets/modern/ballroom/pasangan-dansa.webp" alt="Fajar dan Kirana berdansa di ballroom kristal" loading="lazy" decoding="async" style="object-position:50% 20%"><span class="thn">2027 · PERNIKAHAN</span><h3>Menuju Pelaminan</h3><p>Kini kami siap melangkah ke babak baru, merayakan janji suci di ballroom impian bersama orang-orang tercinta.</p></div>
 </div></div></section>
+<div class="sambungan"><span class="titik">✦</span></div>
+<section class="seksi"><svg class="samping kiri"><use href="#chand"/></svg><svg class="samping kanan"><use href="#chand"/></svg><div class="isi">
+<div class="ikon pop"><svg><use href="#i-kamera"/></svg></div>
+<div class="kicker pop">Video</div><h2 class="judul pop">Video Prewedding</h2><div class="orn pop">✦</div>
+<div class="vwrap pop"><video id="prewedVideo" poster="https://seikatjanji.my.id/generator/assets/modern/ballroom/pasangan-hero.webp" preload="none" playsinline><source src="https://seikatjanji.my.id/generator/assets/modern/ballroom/video-prewedding.mp4" type="video/mp4"><source src="https://seikatjanji.my.id/generator/assets/modern/ballroom/video-prewedding.webm" type="video/webm"></video>
+<button class="vplay" id="videoPlay" aria-label="Putar video prewedding"><span class="ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Putar Video</button>
+<div class="vcap">Fajar &amp; Kirana — Prewedding</div></div>
+</div></section>
 <div class="sambungan"><span class="titik">✦</span></div>
 <section class="seksi"><svg class="samping kiri"><use href="#chand"/></svg><svg class="samping kanan"><use href="#chand"/></svg><div class="isi">
 <div class="ikon pop"><svg><use href="#i-kamera"/></svg></div>
@@ -392,6 +409,19 @@ document.querySelectorAll('.seksi').forEach(sec=>{
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('class','sudut '+pos);
   svg.innerHTML='<use href="#sudut"/>';sec.prepend(svg);});});
+/* video prewedding: musik latar jeda selama video jalan */
+const vid=document.getElementById('prewedVideo'),vplay=document.getElementById('videoPlay'),vcap=document.querySelector('.vcap');
+let musikJalanSebelumnya=false;
+vplay.addEventListener('click',()=>{
+ if(vid.ended)vid.currentTime=0;
+ vplay.style.display='none';vcap.style.display='none';vid.controls=true;vid.play().catch(()=>{});});
+vid.addEventListener('play',()=>{
+ musikJalanSebelumnya=!musik.paused;
+ if(musikJalanSebelumnya){musik.pause();btnMusik.textContent='✕';}});
+function lanjutkanMusik(){
+ if(musikJalanSebelumnya){musik.play().catch(()=>{});btnMusik.textContent='♪';musikJalanSebelumnya=false;}}
+vid.addEventListener('pause',lanjutkanMusik);
+vid.addEventListener('ended',()=>{lanjutkanMusik();vplay.style.display='flex';vcap.style.display='block';});
 /* lightbox galeri */
 const lb=document.getElementById('lightbox');
 document.querySelectorAll('.galeri img').forEach(img=>img.addEventListener('click',()=>{
